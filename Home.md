@@ -71,6 +71,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <th rowspan="2">Tool/Technique</th>
     <th colspan="4">Scheme</th>
     <th rowspan="2">Language [Bindings for]</th>
+    <th rowspan="2">FHE Library</th>
   </tr>
   <tr>
     <td>BGV</td>
@@ -87,14 +88,16 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>○</td>
     <td>Haskell</td>
+    <td><a href="https://github.com/cpeikert/Lol" target="_blank" rel="noopener noreferrer">Λ ⚬ λ</a></td>
   </tr>
   <tr>
     <td>Cingulata<a href="https://www.tablesgenerator.com/html_tables#f1" target="_blank" rel="noopener noreferrer"> </a>(incl. CinguParam)</td>
-    <td>○<br></td>
+    <td>○</td>
     <td>●</td>
     <td>○</td>
     <td>●</td>
     <td>C++</td>
+    <td><a href="https://github.com/tfhe/tfhe" target="_blank" rel="noopener noreferrer">TFHE</a></td>
   </tr>
   <tr>
     <td>Cingulata (incl. CinguParam) + Multi Start</td>
@@ -103,6 +106,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>●</td>
     <td>C++</td>
+    <td><a href="https://github.com/tfhe/tfhe" target="_blank" rel="noopener noreferrer">TFHE</a></td>
   </tr>
   <tr>
     <td>Cingulata (incl. CinguParam) + Cone Rewriting</td>
@@ -111,6 +115,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>●</td>
     <td>C++</td>
+    <td><a href="https://github.com/tfhe/tfhe" target="_blank" rel="noopener noreferrer">TFHE</a></td>
   </tr>
   <tr>
     <td>Cingulata (incl. CinguParam) + Lobster</td>
@@ -119,6 +124,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>●</td>
     <td>C++</td>
+    <td><a href="https://github.com/tfhe/tfhe" target="_blank" rel="noopener noreferrer">TFHE</a></td>
   </tr>
   <tr>
     <td>EVA</td>
@@ -127,6 +133,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>●</td>
     <td>○</td>
     <td>C++ (Python)</td>
+    <td><a href="https://github.com/microsoft/SEAL" target="_blank" rel="noopener noreferrer">SEAL</a></td>
   </tr>
   <tr>
     <td>nGraph-HE</td>
@@ -135,6 +142,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>●</td>
     <td>○</td>
     <td>C++ (Python)</td>
+    <td><a href="https://github.com/Microsoft/SEAL" target="_blank" rel="noopener noreferrer">SEAL</a></td>
   </tr>
   <tr>
     <td>Ramparts</td>
@@ -143,6 +151,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>○</td>
     <td>Julia</td>
+    <td><a href="https://gitlab.com/palisade/palisade-release/" target="_blank" rel="noopener noreferrer">Palisade</a></td>
   </tr>
   <tr>
     <td>SEALion</td>
@@ -151,6 +160,7 @@ The following symbols are used to denote fulfillment of a criteria:
     <td>○</td>
     <td>○</td>
     <td>C++ (Python)</td>
+    <td><a href="https://github.com/Microsoft/SEAL" target="_blank" rel="noopener noreferrer">SEAL</a></td>
   </tr>
 </tbody>
 </table>
