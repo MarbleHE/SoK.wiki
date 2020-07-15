@@ -70,7 +70,7 @@ The following symbols are used to denote fulfillment of a criteria:
   <tr>
     <th rowspan="2">Tool/Technique</th>
     <th colspan="4">Scheme</th>
-    <th rowspan="2">Language [Bindings for]</th>
+    <th rowspan="2">Language (Bindings for)</th>
     <th rowspan="2">FHE Library</th>
   </tr>
   <tr>
