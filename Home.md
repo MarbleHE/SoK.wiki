@@ -43,13 +43,13 @@ In the paper, we define a set of metrics to compare the optimization techniques 
 The metrics that we consider are:
 
 - Expressiveness<sup id="a2">[*](#f2)</sup>
-  > The variety of programs that the tool supports (e.g., integer numbers only).
+  > The variety of programs that can be expressed using the tool.
 - Accessibility/Usability<sup id="a2">[*](#f2)</sup>
   > The extent of available documentation, code comments, examples, and other user-oriented documentation.
 - Capabilities<sup id="a2">[*](#f2)</sup>
-  > Features of a tool.
+  > The features of the tool (that are not necessarily related to the program's expressiveness).
 - Performance/Speedup (run time) + memory consumption
-  > Time and resource consumption while executing a program.
+  > Time and resource consumption while executing our benchmarking program.
 - Compilation/Optimization time
   > Time required to build the program that can be executed afterwards.
 
@@ -64,3 +64,93 @@ The following symbols are used to denote fulfillment of a criteria:
     -  not applicable
 
 ### Basic Information
+
+<table>
+<thead>
+  <tr>
+    <th rowspan="2">Tool/Technique</th>
+    <th colspan="4">Scheme</th>
+    <th rowspan="2">Language [Bindings for]</th>
+  </tr>
+  <tr>
+    <td>BGV</td>
+    <td>BFV</td>
+    <td>CKKS</td>
+    <td>CGGI</td>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>ALCHEMY</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>Haskell</td>
+  </tr>
+  <tr>
+    <td>Cingulata<a href="https://www.tablesgenerator.com/html_tables#f1" target="_blank" rel="noopener noreferrer"> </a>(incl. CinguParam)</td>
+    <td>○<br></td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>C++</td>
+  </tr>
+  <tr>
+    <td>Cingulata (incl. CinguParam) + Multi Start</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>C++</td>
+  </tr>
+  <tr>
+    <td>Cingulata (incl. CinguParam) + Cone Rewriting</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>C++</td>
+  </tr>
+  <tr>
+    <td>Cingulata (incl. CinguParam) + Lobster</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>C++</td>
+  </tr>
+  <tr>
+    <td>EVA</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>C++ (Python)</td>
+  </tr>
+  <tr>
+    <td>nGraph-HE</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>C++ (Python)</td>
+  </tr>
+  <tr>
+    <td>Ramparts</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>Julia</td>
+  </tr>
+  <tr>
+    <td>SEALion</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>C++ (Python)</td>
+  </tr>
+</tbody>
+</table>
