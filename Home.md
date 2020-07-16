@@ -36,6 +36,129 @@ The FHE compilers and optimizations considered are summarized following:
 Questions and suggestions about this work should be publicly raised in the repository's [issue tracker](https://github.com/MarbleHE/SoK/issues). 
 PRs containing extensions or corrections are welcome!
 
+## Evaluation Programs
+
+The following table summarizes the programs that we use to evaluate the performance and compilation/optimization time of the considered tools.
+
+<table>
+<thead>
+  <tr>
+    <th rowspan="2">Algorithm</th>
+    <th rowspan="2">Reference</th>
+    <th colspan="3">Source (Paper)</th>
+    <th colspan="4">Eval. Category</th>
+    <th rowspan="2">Remarks</th>
+  </tr>
+  <tr>
+    <td>Application</td>
+    <td>Tool/Optimization</td>
+    <td>Snippet/BB</td>
+    <td>Binary</td>
+    <td>Integer</td>
+    <td>FP/CKKS</td>
+    <td>NN/MVP</td>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>End-2-End CNN inference for non-trivial but not too deep model. CIFAR-10/MNIST</td>
+    <td><a href="https://arxiv.org/pdf/1912.11951.pdf" target="_blank" rel="noopener noreferrer">EVA</a></td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>E.g., LeNet-5 or SqueezeNet.</td>
+  </tr>
+  <tr>
+    <td>Logistic Regression inference: MNIST/CREDIT</td>
+    <td>e.g. used in <a href="https://ieeexplore.ieee.org/document/9053729/" target="_blank" rel="noopener noreferrer">Phishing Classification</a></td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>CHI-Squared Test</td>
+    <td><a href="https://eprint.iacr.org/2020/563.pdf" target="_blank" rel="noopener noreferrer">Secure GWAS</a></td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Edit Distance</td>
+    <td><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/HomEdit.pdf" target="_blank" rel="noopener noreferrer">Cheon et al. (2016)</a>, <a href="https://eprint.iacr.org/2015/965.pdf" target="_blank" rel="noopener noreferrer">Kim et al. (2015</a></td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Kernel (e.g. Laplacian Sharpening Filter)</td>
+    <td><a href="https://eprint.iacr.org/2019/988.pdf" target="_blank" rel="noopener noreferrer">Ramparts</a>, <a href="https://arxiv.org/pdf/1912.11951.pdf" target="_blank" rel="noopener noreferrer">EVA</a></td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>Uses the <a href="https://github.com/CEA-LIST/Cingulata/tree/master/tests/bfv/kreyvium" target="_blank" rel="noopener noreferrer">Kreyvium</a> stream cipher.</td>
+  </tr>
+  <tr>
+    <td>Cardiac Risk Factor</td>
+    <td><a href="https://github.com/CEA-LIST/Cingulata/tree/master/tests/bfv/cardio" target="_blank" rel="noopener noreferrer">Cingulata</a></td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Chebyshev Approx. of Sigmoid</td>
+    <td><a href="https://eprint.iacr.org/2018/074.pdf" target="_blank" rel="noopener noreferrer">Kim et al. (2018)</a>, <a href="https://eprint.iacr.org/2020/563.pdf" target="_blank" rel="noopener noreferrer">Blatt et al. (2020)</a></td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Compute p-th bit of the product of a and b (or similar)</td>
+    <td><a href="https://eprint.iacr.org/2016/870" target="_blank" rel="noopener noreferrer">TFHE</a></td>
+    <td>○</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>●</td>
+    <td>○</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+</tbody>
+</table>
+
 
 ## Evaluation Metrics
 
