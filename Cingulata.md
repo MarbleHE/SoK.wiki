@@ -1,0 +1,2 @@
+[Cingulata](https://github.com/CEA-LIST/Cingulata), previously known as [Armadillo](https://dl.acm.org/doi/10.1145/2732516.2732520) ([eprint](https://eprint.iacr.org/2014/988)), is a compiler that translates high-level programs written in C++ (against the Cingulata API) into circuits to be executed using FHE. It bundles its own implementation of the BFV scheme, and also has partial support for the TFHE library.
+
