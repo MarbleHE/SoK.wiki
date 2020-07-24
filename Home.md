@@ -1,5 +1,5 @@
 Welcome to the SoK wiki 👋
-This wiki accompanies the paper [SoK: FHE Compilers & Optimizations](https://) and provides additional notes and remarks on the investigated tools.
+This wiki accompanies the paper [SoK: FHE Compilers & Optimizations](https://) (coming soon<sup>TM</sup>) and provides additional notes and remarks on the investigated tools.
 The FHE compilers and optimizations considered are summarized following:
 
 
