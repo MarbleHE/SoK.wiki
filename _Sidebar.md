@@ -6,5 +6,14 @@
   - [nGraph-HE](nGraph-HE)
   - [Ramparts](Ramparts)
   - [SEALion](SEALion)
+- Benchmark Programs
+  - [CNN Inference](CNN-Inference)
+  - [Logistic Regression](Logistic-Regression)
+  - [Chi-Square Test](Chi-Square-Test)
+  - [Edit Distance](Edit-Distance)
+  - [Kernel](Kernel)
+  - [Cardio](Cardio)
+  - [Poly. Approximation](Polynomial-Approximation)
+  - [Bit Computation](Bit-Computation)
 - Implementation Docs
   - [Benchmarking](Benchmarking-Platform)
