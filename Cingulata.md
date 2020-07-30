@@ -28,9 +28,10 @@ Furthermore, the program `cardio.cxx` is built and automatically executed, resul
 
 After the build process finished, the user can execute the `run.sh` file to run the program:
 This first generates the required FHE keys – a public key (`fhe_key.pk`), a private key (`fhe_key.sk`), and an evaluation key (`fhe_key.evk`).
-Then, the input data that is specified in the same file is encrypted using the hard-coded Kreyvium keystream and written into the `input/` directory that stores the circuit inputs.
+Then, the input values that are hard-coded in the script (`run.sh`) are encoded as binary numbers and encrypted by bitwise-XOR with the hard-coded Kreyvium keystream. 
+A clear-text representation of that is written into `clear_data.data` for debugging purposes.
+The ciphertexts that serve as the circuit inputs are written into the `input/` directory.
 This directory contains a ciphertext file for each bit of an input parameter, e.g., `i:ks_X_Y` denotes the Y-th bit of the X-th input parameter.
+In the cardio example, each input value is encrypted using a 8 bit binary encoding.
 Afterward, the program is homomorphically executed over the encrypted inputs and the encrypted result is written into the `output/` directory in a bit-encoded style, similar as the input.
 Finally, the execution's result is decrypted and printed to the screen.
-
-
