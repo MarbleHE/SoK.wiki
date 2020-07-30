@@ -1,0 +1,1 @@
+The `cardio` benchmark is a medical diagnostic algorithm that was presented by Carpov et al. in Practical privacy-preserving medical diagnosis using homomorphic encryption.
