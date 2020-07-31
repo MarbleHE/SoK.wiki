@@ -198,4 +198,4 @@ This can be used to check the SSM task progress and its output is given as an ex
 
 The results must manually be retrieved from the S3 bucket [sok-repository-eval-benchmarks](https://s3.console.aws.amazon.com/s3/buckets/sok-repository-eval-benchmarks/?region=us-east-2&tab=overview).
 
-The interactive [visualization website](https://fhe-sok.net/) is currently work in progress.
+The interactive [visualization website](https://fhe-sok.net/) is currently work in progress, see [[Visualization]]
