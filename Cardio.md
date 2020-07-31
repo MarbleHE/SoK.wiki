@@ -1,5 +1,5 @@
 The `cardio` benchmark is based on a medical diagnostic algorithm that was presented by Carpov et al. in [*Practical privacy-preserving medical diagnosis using homomorphic encryption*](https://doi.org/10.1109/CLOUD.2016.0084) as demonstration for a cloud-based and privacy-preserving cardiac risk factor assessment service.
-The algorithm is used by [Cingulata](https://github.com/CEA-LIST/Cingulata/tree/master/tests/bfv/cardio) as a example/test application.
+The algorithm is used by [Cingulata](https://github.com/CEA-LIST/Cingulata/tree/master/tests/bfv/cardio) as an example/test application.
 
 The cardio program has in total 7 encrypted inputs.
 For example, in Cingulata these are encoded as 7*8 bit = 56 bits.
