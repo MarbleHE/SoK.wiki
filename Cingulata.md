@@ -38,4 +38,4 @@ Finally, the execution's result is decrypted and printed to the screen.
 
 
 ## SoK Build Process
-We have created a FindCingulata.cmake file for use in our benchmarking applications that provides the necessary boilerplate to integrate Cingulata into a traditional cmake based project. The system searches for Cingulata in '/cingu' and exposes the necessary libraries and include files to allow successful compilation of the program logic file (e.g. 'cardio.cxx'). Support for generating actual circuits and running them is planned for a future iteration.
+We have created a `FindCingulata.cmake` file for use in our benchmarking applications that provides the necessary boilerplate to integrate Cingulata into a traditional cmake based project. The system searches for Cingulata in `/cingu` and exposes the necessary libraries and include files to allow successful compilation of the program logic file (e.g. `cardio.cxx`). Support for generating actual circuits and running them is planned for a future iteration.
