@@ -17,3 +17,4 @@
   - [Bit Computation](Bit-Computation)
 - Implementation Docs
   - [Benchmarking](Benchmarking-Platform)
+  - [Visualization](Visualization)
