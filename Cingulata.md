@@ -3,7 +3,7 @@
 The compiler is bundled with a runtime environment that supports an offline mode (BFV only) and an online mode (TFHE only). In the offline mode, the given input C++ program is transformed into its equivalent Boolean circuit, optimized by the [ABC tool](https://people.eecs.berkeley.edu/~alanmi/abc/), and finally executed. The online mode can be compared to an *on-the-fly* execution in that the input program is executed directly using a low-level implementation of the TFHE scheme.
 
 
-## Compilation Process
+## Cingulata Compilation Process
 
 The following describes how programs for BFV are compiled by Cingulata.
 The whole compilation process is fully automated using cmake/make files, and as such the following steps are enough to build Cingulata including its examples:
@@ -35,3 +35,7 @@ This directory contains a ciphertext file for each bit of an input parameter, e.
 In the cardio example, each input value is encrypted using a 8 bit binary encoding.
 Afterward, the program is homomorphically executed over the encrypted inputs and the encrypted result is written into the `output/` directory in a bit-encoded style, similar as the input.
 Finally, the execution's result is decrypted and printed to the screen.
+
+
+## SoK Build Process
+We have created a FindCingulata.cmake file for use in our benchmarking applications that provides the necessary boilerplate to integrate Cingulata into a traditional cmake based project. The system searches for Cingulata in '/cingu' and exposes the necessary libraries and include files to allow successful compilation of the program logic file (e.g. 'cardio.cxx'). Support for generating actual circuits and running them is planned for a future iteration.
