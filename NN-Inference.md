@@ -14,9 +14,9 @@ max_pool [2x2] # replaced with avg_pool
 conv [5,5,32,64,'SAME'] + bias + ReLU # replaced with a*x*x+b*x
 max_pool [2x2] # replaced with avg_pool
 <some reshaping>
-fc + bias
+fc [...] + bias
 droput 50% # only during training
-fc + bias
+fc [512] + bias
 ```
 * [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
 ```
