@@ -16,7 +16,7 @@ max_pool [2x2] # replaced with avg_pool
 flatten
 fc [...] + bias + ReLU # replaced with a*x*x+b*x
 droput 50% # only during training
-fc [512] + bias + ReLU # replaced with a*x*x+b*x
+fc [512] + bias
 softmax
 ```
 * [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
