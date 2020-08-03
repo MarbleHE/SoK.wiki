@@ -7,7 +7,7 @@
   - [Ramparts](Ramparts)
   - [SEALion](SEALion)
 - Benchmark Programs
-  - [CNN Inference](CNN-Inference)
+  - [NN Inference](NN-Inference)
   - [Logistic Regression](Logistic-Regression)
   - [Chi-Square Test](Chi-Square-Test)
   - [Edit Distance](Edit-Distance)
