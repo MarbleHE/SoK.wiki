@@ -7,7 +7,17 @@ The networks will be pre-trained and weights/etc are available as plaintext (i.e
 
 ## Networks
 There are currently two candidates for convolutional neural networks (CNNs):
-* [MNIST](http://yann.lecun.com/exdb/mnist/) using a [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like network: 2x{Conv, Relu, Maxpool}, FC, ReLu, FC, (softmax)
+* [MNIST](http://yann.lecun.com/exdb/mnist/) using a [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like network as seen [here](https://github.com/tensorflow/models/blob/v1.9.0/tutorials/image/mnist/convolutional.py)
+```
+conv [5x5x1x32,'SAME']  + bias + ReLU # replaced with a*x*x+b*x
+max_pool [2x2] # replaced with avg_pool
+conv [5,5,32,64,'SAME'] + bias + ReLU # replaced with a*x*x+b*x
+max_pool [2x2] # replaced with avg_pool
+<some reshaping>
+fc + bias
+droput 50% # only during training
+fc + bias
+```
 * [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
 ```
 conv [3x3x3x64]
