@@ -5,7 +5,7 @@ The input is an encrypted image, and the application must classify that image in
 For [MNIST](http://yann.lecun.com/exdb/mnist/), the categories are handwritten digits 0-9, while for [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) the classes are objects like dogs, cars or planes. In each case, the images are relatively low-resolution (28x28px for MNIST, 32x32px for CIFAR-10).
 The networks will be pre-trained and weights/etc are available as plaintext (i.e. the FHE task is inference only).
 
-# Networks
+## Networks
 There are currently two candidates for convolutional neural networks (CNNs):
 * [MNIST](http://yann.lecun.com/exdb/mnist/) using a [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like network: 2x{Conv, Relu, Maxpool}, FC, ReLu, FC, (softmax)
 * [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
@@ -21,12 +21,16 @@ conv [1,1,128*2,10]
 average pool
 ```
 
-# Modifications for FHE
+## Modifications for FHE
 
-## Non-Polynomial Functions
+### Non-Polynomial Functions
 Non-polynomial functions like the [ReLU activation function](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) cannot be expressed directly in the BFV, BGV and CKKS schemes. Therefore, we will follow a similar route to the authors of [CHET](https://www.microsoft.com/en-us/research/publication/chet-an-optimizing-compiler-for-fully-homomorphic-neural-network-inferencing/):
-> [..] we modified the activation functions to a second-degree polynomial. The key difference with prior work is that our activation functions are f(x)=ax2+bx with learnable parameters a and b. During the training phase, the CNN adjusts these parameters to implement an appropriate activation function. We also replaced max-pooling with average-pooling.
+> [..] we modified the activation functions to a second-degree polynomial. The key difference with prior work is that our activation functions are f(x)=ax^2+bx with learnable parameters a and b. During the training phase, the CNN adjusts these parameters to implement an appropriate activation function. We also replaced max-pooling with average-pooling.
 
-## Binary Networks
+### Binary Networks
 When using a binary plaintext space (which is always the case for TFHE), we can easily implement complex functions with a Look-Up-Table (LUT). However, operations like multiplications and additions, which are abundant in CNNs, are very expensive since we need to emulate binary addition and multiplication circuits. As a result, it might be more suitable to explore heavily quantized neural networks that use binary weights.
 
+# Implementations in Tools
+
+# SEALion
+SEALion hardcodes its activation function to f(x) = x^2 
