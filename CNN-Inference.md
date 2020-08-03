@@ -18,4 +18,4 @@ average pool
 
 # Modifications for FHE
 Non-polynomial functions like the [ReLU activation function](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) cannot be expressed directly in the BFV, BGV and CKKS schemes. Therefore, we will follow a similar route to the authors of [CHET](https://www.microsoft.com/en-us/research/publication/chet-an-optimizing-compiler-for-fully-homomorphic-neural-network-inferencing/):
-> We modified the activation functions to a second-degree polynomial. The key difference with prior work is that our activation functions are f(x)=ax2+bx with learnable parameters a and b. During the training phase, the CNN adjusts these parameters to implement an appropriate activation function. We also replaced max-pooling with average-pooling.
+> [..] we modified the activation functions to a second-degree polynomial. The key difference with prior work is that our activation functions are f(x)=ax2+bx with learnable parameters a and b. During the training phase, the CNN adjusts these parameters to implement an appropriate activation function. We also replaced max-pooling with average-pooling.
