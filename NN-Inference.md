@@ -13,7 +13,7 @@ conv [5x5x1x32,'SAME']  + bias + ReLU # replaced with a*x*x+b*x
 max_pool [2x2] # replaced with avg_pool
 conv [5,5,32,64,'SAME'] + bias + ReLU # replaced with a*x*x+b*x
 max_pool [2x2] # replaced with avg_pool
-<some reshaping>
+flatten
 fc [...] + bias + ReLU # replaced with a*x*x+b*x
 droput 50% # only during training
 fc [512] + bias + ReLU # replaced with a*x*x+b*x
