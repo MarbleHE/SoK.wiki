@@ -6,7 +6,7 @@ For [MNIST](http://yann.lecun.com/exdb/mnist/), the categories are handwritten d
 The networks will be pre-trained and weights/etc are available as plaintext (i.e. the FHE task is inference only).
 
 # Networks
-There are currently two candidates for convolutional neural networks:
+There are currently two candidates for convolutional neural networks (CNNs):
 * [MNIST](http://yann.lecun.com/exdb/mnist/) using a [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like network: 2x{Conv, Relu, Maxpool}, FC, ReLu, FC, (softmax)
 * [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
 ```
@@ -28,5 +28,5 @@ Non-polynomial functions like the [ReLU activation function](https://en.wikipedi
 > [..] we modified the activation functions to a second-degree polynomial. The key difference with prior work is that our activation functions are f(x)=ax2+bx with learnable parameters a and b. During the training phase, the CNN adjusts these parameters to implement an appropriate activation function. We also replaced max-pooling with average-pooling.
 
 ## Binary Networks
-When using a binary plaintext space (which is always the case for TFHE), we can easily implement complex functions with a Look-Up-Table (LUT). However, operations like multiplications and additions, which are the core of every CNN,
+When using a binary plaintext space (which is always the case for TFHE), we can easily implement complex functions with a Look-Up-Table (LUT). However, operations like multiplications and additions, which are abundant in CNNs, are very expensive since we need to emulate binary addition and multiplication circuits. As a result, it might be more suitable to explore heavily quantized neural networks that use binary weights.
 
