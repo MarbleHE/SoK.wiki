@@ -1,0 +1,1 @@
+SEALion is a high-level interface that emulates the Tensorflow and Keras machine learning APIs while enabling homomorphic inference via the underlying SEAL library.
