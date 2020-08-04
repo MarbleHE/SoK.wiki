@@ -53,3 +53,15 @@ These rules compute a score between 0 and 9 where a larger value means a higher 
 *Listing 1: Rules of the cardiac risk factor assessment algorithm.*
 
 # Implementation in Tools
+
+## Cingulata
+
+No modification required as Cardio was derived from Cingulata's implementation.
+
+## SEAL
+
+SEAL does not provide a native support for binary circuits. 
+Binary support was emulated by choosing the plaintext poly modulus degree 2 and implementing binary circuits for the following arithmetic functions manually:
+
+- Addition (Sklansky adder)
+- Lower operator (Logarithmic depth lower comparator by [Garay et al.](https://iacr.org/archive/pkc2007/44500330/44500330.pdf))
