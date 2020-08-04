@@ -45,3 +45,5 @@ When using a binary plaintext space (which is always the case for TFHE), we can 
 
 # SEALion
 SEALion hardcodes its activation function to f(x) = x^2 
+SEALion curently only supports fully connected (or "dense") layers, therefore the model has to be significantly simplified to work in SEALion. 
+In order to achieve comparable performance, we replaced the two convolutional layers with one fully connected layer.
