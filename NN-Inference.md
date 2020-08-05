@@ -19,7 +19,7 @@ droput 50% # only during training
 fc [512] + bias
 softmax
 ```
-* [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/master/cifar10/models/squeeze):
+* [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) using [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/2fb7475c327f9568958e2a0bb6f0f0d6c1fa1e55/cifar10/models/squeeze):
 ```
 conv [3x3x3x64]
 pool x2
