@@ -54,6 +54,19 @@ On MNIST, both the original and the modified network achieve 99.3% accuracy.
 SEALion curently only supports fully connected (or "dense") layers.
 In addition, SEALion hardcodes its activation function to f(x) = x^2. 
 Therefore the model has to be significantly simplified to work in SEALion. 
+MNIST is already one of the examples for SEALion, and a simple MLP is used:
+
+```
+flatten
+fc[30] + activation (x^2)
+fc[10]
+softmax
+---------------------
+Total params: 23,862
+```
+This architecture achieves around 95% accuracy.
+
+
 We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 network.
 ```
 flatten
