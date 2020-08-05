@@ -48,11 +48,19 @@ In order to establish a baseline for performance, and to generate the weights us
 We started with a version of the models that closely matched their original implementations and then made modifications as described in the [EVA](https://dl.acm.org/doi/abs/10.1145/3385412.3386023) & [CHET](https://dl.acm.org/doi/10.1145/3314221.3314628) papers.
 
 We replaced "max pooling" with "average pooling" and replaced the activation function (ReLU) with a degree-2 polynomial (ax^2 + bx), where a and b are parameters that are learned during training. In addition, we trained all networks using an ADAM optimiser as recommended by the authors of CHET.
+On MNIST, both the original and the modified network achieve 99.3% accuracy.
 
 ## SEALion
 SEALion curently only supports fully connected (or "dense") layers.
 In addition, SEALion hardcodes its activation function to f(x) = x^2. 
 Therefore the model has to be significantly simplified to work in SEALion. 
-We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 netwok.
+We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 network.
+```
+flatten
+fc[784] + activation (either ReLU, a*x^2+b*x or just x^2)
+fc[16] + activation (either ReLU, a*x^2+b*x or just x^2)
+fc[10]
+softmax
+```
 However, we noticed that accuracy was at most equal, if not worse. 
-To investigate if this was an architectural limitation or due to the non-optimized activation function, we trained an equivalent model with EVA/CHET-style parameterised activation and observed ...
+For reference, we also trained an equivalent model both with standard ReLU and with EVA/CHET-style parameterised activation and observed that both achieved around 97% accuracy for MNIST. 
