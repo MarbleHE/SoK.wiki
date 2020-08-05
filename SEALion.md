@@ -2,7 +2,7 @@
 
 # Overview
 SEALion is implemented in Python and accesses the underlying [SEAL Library](https://github.com/microsoft/SEAL) via a Python Extension. 
-The tool consists of three major components:
+The tool consists of four major components:
 * Heras - High-level api similar to Keras that defines FHE versions of Models and Layers.
 * Graph - Lower-level API similar to the lower-level API in Tensorflow
 * SEAL Python Extension - Bridge between Python and the C++ SEAL library
