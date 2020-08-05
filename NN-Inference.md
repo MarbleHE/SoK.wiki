@@ -43,7 +43,16 @@ When using a binary plaintext space (which is always the case for TFHE), we can 
 
 # Implementations in Tools
 
-# SEALion
-SEALion hardcodes its activation function to f(x) = x^2 
-SEALion curently only supports fully connected (or "dense") layers, therefore the model has to be significantly simplified to work in SEALion. 
-In order to achieve comparable performance, we replaced the two convolutional layers with one fully connected layer.
+## Plaintext Training
+In order to establish a baseline for performance, and to generate the weights used by some of the tools that do not train the model themselves, we implemented both networks in Keras/Tensorflow. 
+We started with a version of the models that closely matched their original implementations and then made modifications as described in the [EVA](https://dl.acm.org/doi/abs/10.1145/3385412.3386023) & [CHET](https://dl.acm.org/doi/10.1145/3314221.3314628) papers.
+
+We replaced "max pooling" with "average pooling" and replaced the activation function (ReLU) with a degree-2 polynomial (ax^2 + bx), where a and b are parameters that are learned during training. In addition, we trained all networks using an ADAM optimiser as recommended by the authors of CHET.
+
+## SEALion
+SEALion curently only supports fully connected (or "dense") layers.
+In addition, SEALion hardcodes its activation function to f(x) = x^2. 
+Therefore the model has to be significantly simplified to work in SEALion. 
+We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 netwok.
+However, we noticed that accuracy was at most equal, if not worse. 
+To investigate if this was an architectural limitation or due to the non-optimized activation function, we trained an equivalent model with EVA/CHET-style parameterised activation and observed ...
