@@ -61,6 +61,8 @@ fc[784] + activation (either ReLU, a*x^2+b*x or just x^2)
 fc[16] + activation (either ReLU, a*x^2+b*x or just x^2)
 fc[10]
 softmax
+---------------------
+Total params: 628,174
 ```
 However, we noticed that accuracy was at most equal, if not worse. 
 For reference, we also trained an equivalent model both with standard ReLU and with EVA/CHET-style parameterised activation and observed that both achieved around 97% accuracy for MNIST. 
