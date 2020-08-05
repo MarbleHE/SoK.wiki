@@ -67,7 +67,7 @@ Total params: 23,862
 This architecture achieves around 95% accuracy.
 
 
-We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 network.
+We tried to increase the number of fully connected layers and number of nodes per layer in order to achieve comparable performance to the LeNet-5 network:
 ```
 flatten
 fc[784] + activation (either ReLU, a*x^2+b*x or just x^2)
@@ -78,3 +78,5 @@ softmax
 Total params: 628,174
 ```
 However, we noticed that accuracy was at most equal, if not worse, than the simpler model. This is most likely due to quantization errors and the simpler activation function. For reference, we also trained an equivalent model both with standard ReLU and with EVA/CHET-style parameterised activation and observed that both achieved around 97% accuracy for MNIST. 
+
+Note that at these sizes, inference on the MNIST test set of 10'000 images already took around 25 minutes. Therefore, we decided to evaluate SEALion using the simple MLP architecture that it included as an example.
