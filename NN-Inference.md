@@ -3,7 +3,7 @@ The NN inference benchmark is an image classification task, using a relatively s
 # Task
 The input is an encrypted image, and the application must classify that image into one of ten categories.
 For [MNIST](http://yann.lecun.com/exdb/mnist/), the categories are handwritten digits 0-9, while for [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) the classes are objects like dogs, cars or planes. In each case, the images are relatively low-resolution (28x28px for MNIST, 32x32px for CIFAR-10).
-The networks will be pre-trained and weights/etc are available as plaintext (i.e. the FHE task is inference only).
+The networks will be pre-trained and weights/etc are available as plaintext (i.e. the FHE task is inference only). 
 
 ## Networks
 There are currently two candidates for convolutional neural networks (CNNs):
