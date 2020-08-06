@@ -22,7 +22,7 @@ The [EVA](https://dl.acm.org/doi/abs/10.1145/3385412.3386023) & [CHET](https://d
 
 We replaced "max pooling" with "average pooling" and replaced the activation function (ReLU) with a degree-2 polynomial (ax^2 + bx), where a and b are parameters that are learned during training. In addition, we trained all networks using an ADAM optimiser as recommended by the authors of CHET.
 
-### Mnist
+### MNIST
 For [MNIST](http://yann.lecun.com/exdb/mnist/) we used a [LeNet-5](http://yann.lecun.com/exdb/lenet/)-like network as seen [here](https://github.com/tensorflow/models/blob/v1.9.0/tutorials/image/mnist/convolutional.py):
 ```
 conv [5x5x1x32,'SAME']  + bias + ReLU # replaced with ax^2 + bx
