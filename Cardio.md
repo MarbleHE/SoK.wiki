@@ -4,7 +4,6 @@ The `cardio` benchmark is based on a medical diagnostic algorithm that was prese
 The algorithm is used by [Cingulata](https://github.com/CEA-LIST/Cingulata/tree/master/tests/bfv/cardio) as an example/test application.
 
 The cardio program has in total 7 encrypted inputs.
-For example, in Cingulata these are encoded as 7*8 bit = 56 bits.
 The inputs of the program are:
 
 - `sex` (1 bit): female (false) or male (true)
@@ -16,7 +15,7 @@ The inputs of the program are:
 - `hdl_cholesterol` (8 bit): the HDL cholesterol level
 - `height` (8 bit): height in centimeters
 - `weight` (8 bit): weight in kilograms
-- `phy_activity`:  physical activity in minutes per day
+- `phy_activity` (8 bit):  physical activity in minutes per day
 - `drinking_habits` (8 bit): number of glasses of alcoholic beverages per day
 
 The `cardio` program uses trans-ciphering that allows to switch from some data encrypted under a classic overhead-free symmetric cryptosystem to the same data encrypted under FHE, without exposing the data in clear text at any time.
@@ -56,12 +55,51 @@ These rules compute a score between 0 and 9 where a larger value means a higher 
 
 ## Cingulata
 
-No modification required as Cardio was derived from Cingulata's implementation.
+The implementation in Cingulata uses an illegal transformation of the initial rule that is described in the paper ([*Practical privacy-preserving medical diagnosis using homomorphic encryption*](https://doi.org/10.1109/CLOUD.2016.0084)):
 
-## SEAL
+```
+Original rule:
++1 if weight > height-90
 
-SEAL does not provide a native support for binary circuits. 
+Cingulata's Cardio implementation:
++1 if height+10 < weight
+```
+
+Also, the addition (`+10`) did not work properly as `10` must be declared as a `CiInt` to make use of the overloaded addition.
+The error was fixed by changing the rule to `+1 if height < (weight+90)` and declaring `90` as `CiInt`.
+This change is also considered in the implementation of cardio in all other tools.
+
+Cingulata encodes the inputs as 7*8 bit = 56 bits. The 1-bit flags (`sex`, `antecedents`, `smoker`, `diabetes`, and `high_blood_pressure`) are encoded in a single 8-bit ciphertext.
+
+## SEAL-BFV
+
+SEAL does not provide a native support for binary data and computation. 
 Binary support was emulated by choosing the plaintext poly modulus degree 2 and implementing binary circuits for the following arithmetic functions manually:
 
-- Addition (Sklansky adder)
+- Addition (Sklansky adder by [Harris](http://pages.hmc.edu/harris/research/taxonomy.pdf))
 - Lower operator (Logarithmic depth lower comparator by [Garay et al.](https://iacr.org/archive/pkc2007/44500330/44500330.pdf))
+
+Each bit is represented by a single ciphertext. 
+Eight ciphertexts are united into a vector (`std::vector<seal::Ciphertext>`) to represent each cardio input in a 8-bit binary representation.
+This bit vector is also the input type for the manually implemented arithmetic functions, however, these functions itself work on the bit-/ciphertext-level by using the arithmetic functions provided by SEAL (addition, multiplication).
+
+The cardiac risk factor assessment algorithm is implemented based on the Cingulata implementation.
+The only deviation from that is that involved constants (e.g., `50` in `man && age > 50`) are also encrypted, i.e., represented as vector consisting of `seal::Ciphertext`s.
+This is made to facilitate the implementation as otherwise some changes in the manually implemented arithmetic circuits would be required, e.g., we need to use special SEAL operations that accept a `seal::Plaintext` as argument.
+
+## SEAL-BFV-SIMD
+
+For implementing cardio using batching in SEAL-BFV, we reformulate the conditions to have a unified structure:
+
+```
++1  if man                                  && 50 < age
++1  if cardiology disease in family history && 0 < 1
++1  if smoking                              && 0 < 1
++1  if diabetic                             && 0 < 1
++1  if high blood pressure                  && 0 < 1 
++1  if TRUE                                 && HDL < 40 
++1  if TRUE                                 && height < weight+90
++1  if TRUE                                 && phy_act < 30
++1  if man                                  && 3 < alc_consumption
++1  if (!man)                               && 2 < alc_consumption
+```
