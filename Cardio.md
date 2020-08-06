@@ -89,7 +89,48 @@ This is made to facilitate the implementation as otherwise some changes in the m
 
 ## SEAL-BFV-SIMD
 
-For implementing cardio using batching in SEAL-BFV, we reformulate the conditions to have a unified structure:
+Binary emulation with batching cannot easily be realized in SEAL-BFV due to the limitations in the choice of the plaintext modulus.
+The [SEAL Manual v2.3.1](https://www.microsoft.com/en-us/research/uploads/prod/2017/11/sealmanual-2-3-1.pdf) states:
+
+> Batching only works when the plaintext modulus t is chosen to be a prime number and congruent to 1 (mod 2n), which we assume to be the case 2. (Footnote: Note that this means t > 2n, which can in some cases turn out to be an annoying limitation.)
+
+## SEAL-CKKS-SIMD
+
+For implementing the cardio program in SEAL based on the CKKS scheme, we use a non-binary plaintext space.
+Important to note is that CKKS is an approximate numbers scheme, i.e., numbers are not always exact.
+For example, a 1.0 could be in SEAL represented as 1.12134.
+
+The AND operation can easily be emulated in arithmetic by using multiplication:
+
+```
+IN_1  IN_2  AND
+---------------
+0     0     0
+0     1     1
+1     0     1
+1     1     1
+```
+
+In a binary plaintext space, we would typically use addition to represent the XOR operation:
+
+```
+IN_1  IN_2  XOR
+---------------
+0     0     0
+0     1     1
+1     0     1
+1     1     0   <-- this does not work in a non-binary field
+```
+
+However, if we have a non-binary plaintext space then 1+1 would simply be 2 instead of 0.
+Because of that, we cannot use addition to emulate XOR but need to use an arithmetic approximation of XOR:
+
+```
+XOR(a, b)  ==  a + b - ab(1 + a + b - ab),   for a,b ∈ [0,1]
+```
+(See [Mathematical (Arithmetic) representation of XOR](https://stackoverflow.com/a/46674398/3017719) for its derivation.)
+
+For implementing cardio using batching in SEAL-CKKS, we reformulate the conditions to have a unified structure:
 
 ```
 +1  if man                                  && 50 < age
