@@ -40,15 +40,16 @@ On MNIST, both the original and the modified network achieve 99.3% accuracy.
 ### CIFAR-10
 For [CIFAR-10](https://en.wikipedia.org/wiki/CIFAR-10) we used a model based on [SqueezeNet-CIFAR](https://github.com/kaizouman/tensorsandbox/tree/2fb7475c327f9568958e2a0bb6f0f0d6c1fa1e55/cifar10/models/squeeze):
 ```
-conv [3x3x3x64]
-pool x2
+conv [3x3x3x64, 'SAME'] + bias + ReLU
+max_pool [3x3] # replaced with average pool
 fire 16/64/64
 fire 16/64/64
 pool x2
 fire 32/128/128
 fire 32/128/128
-conv [1,1,128*2,10]
+conv [1x1x256x10, 'SAME'] + bias + ReLU
 average pool
+softmax
 ```
 
 ## SEALion
