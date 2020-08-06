@@ -45,15 +45,14 @@ Inside, the code should define a function `plot(..)` that takes a list of labels
         # Plot Bars
         for i in range(N):
             df = pandas_dataframes[i]
-                    df = pandas_dataframes[i]
-                    d1 = df['t_keygen'].mean()
-                    p1 = plt.bar(ind[i], d1, width, color='red')
-                    d2 = df['t_input_encryption'][i].mean()
-                    p2 = plt.bar(ind[i], d2 , width, bottom=d1, color='blue')
-                    d3 = df['t_computation'][i].mean()
-                    p3 = plt.bar(ind[i], d3, width, bottom=d1+d2, color='green')
-                    d4 = df['t_decryption'][i].mean()
-                    p4 = plt.bar(ind[i], d4, width, bottom=d1+d2+d3, color='cyan')
+            d1 = df['t_keygen'].mean()
+            p1 = plt.bar(ind[i], d1, width, color='red')
+            d2 = df['t_input_encryption'][i].mean()
+            p2 = plt.bar(ind[i], d2 , width, bottom=d1, color='blue')
+            d3 = df['t_computation'][i].mean()
+            p3 = plt.bar(ind[i], d3, width, bottom=d1+d2, color='green')
+            d4 = df['t_decryption'][i].mean()
+            p4 = plt.bar(ind[i], d4, width, bottom=d1+d2+d3, color='cyan')
 
         # Add Legend
         plt.legend((p4[0], p3[0], p2[0], p1[0]), ('Decryption', 'Computation', 'Encryption', 'Key Generation'))
