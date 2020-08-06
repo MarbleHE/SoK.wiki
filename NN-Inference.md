@@ -14,7 +14,7 @@ Non-polynomial functions like the [ReLU activation function](https://en.wikipedi
 ### Binary Networks
 When using a binary plaintext space (which is always the case for TFHE), we can easily implement complex functions with a Look-Up-Table (LUT). However, operations like multiplications and additions, which are abundant in CNNs, are very expensive since we need to emulate binary addition and multiplication circuits. As a result, it might be more suitable to explore heavily quantized neural networks that use binary weights.
 
-# Implementations in Tools
+# Implementations
 
 ## Plaintext Reference Training
 In order to establish a baseline for performance, and to generate the weights used by some of the tools that do not train the model themselves, we first implemented the networks for both MNIST and CIFAR-10 in standard [Keras](https://keras.io/)/[Tensorflow](https://www.tensorflow.org/).
