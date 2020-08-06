@@ -15,13 +15,12 @@ The following explains the folder structure of this repository by the example of
 Only files that are expected to be present for every tool are described.
 
 ```
-├── README.md
 └── SEAL                      <<< main folder, one for each tool
-    ├── Dockerfile            <<< Docker image based on image_base/Dockerfile plus evaluation programs (source/ directory)
+    ├── Dockerfile            <<< Docker image based on image_base/Dockerfile + evaluation programs (source/ directory)
     ├── README.md             <<< additional information (if required)
     ├── image_base            <<< folder for base Docker image 
     │   ├── Dockerfile        <<< Docker image containing SEAL + all required dependencies (is pushed to DockerHub)
-    └── source                <<< the evaluation programs adapted to work with SEAL
+    └── source                <<< the evaluation programs adapted to work with SEAL (are copied into container)
         ├── CMakeLists.txt
         └── laplacian_sharpening
             ├── laplacian_sharpening_batched.cpp
@@ -36,11 +35,23 @@ The workflow is executed every time any Dockerfile in a `image_base/` directory 
 It builds all defined Dockerfiles and pushes the images to the given repository at DockerHub.
 The workflow must be extended every time a new base image is added by copying the step that uses the `mr-smithers-excellent/docker-build-push@v3` action and adapting `image` and `dockerfile` appropriately.
 
-## Workflow: run_benchmarks
+## Workflow: run_benchmarks 
 
 Workflow file: [benchmark.yml](https://github.com/MarbleHE/SoK/blob/master/.github/workflows/benchmark.yml)
 
-// TODO: Finish explanation
+The workflow defines several variables (see `env:` section) that are available to all jobs and their steps.
+For example, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` that once defined are automatically used by the AWS CLI as credentials.
+
+The workflow consists of three jobs: setup, run-benchmarks, and generate-plots that are described following.
+
+### Job: setup
+
+This job generates a timestamp in the format `YYYYMMDD_HHMMSS` that is used for the name of the folder in the S3 bucket. 
+The timestamp is made available to all subsequent jobs to ensure that all save their results in the same folder.
+For that, two things are important: First, the timestamp is mapped from the step output to the [job output](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjobs_idoutputs), otherwise it cannot be accessed.
+Second, the run-benchmarks job specifies the setup job as a dependency, i.e., starts after the setup job finished.
+
+### Job: run-benchmarks
 
 First, the GitHub Action creates a new EC2 instance by using the AWS CLI that is pre-installed in the `ubuntu-20.04` runner. 
 The step then waits (blocking) until the instance is ready to continue with the next step.
@@ -48,10 +59,17 @@ The command `echo "##[set-output name=instance_id;]$instanceId"` makes the insta
 
 Instead of SSH, the GitHub Action uses the AWS [Systems Manager Agent (SSM)](https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html) to communicate with the VM.
 This has the advantage of not requiring any SSH key but instead only the AWS token that is required anyway.
-The step then
+The step then adds the SoK repository SSH deployment key, clones the repository, and starts the respective evaluation docker container.
 
-The job `run-benchmark-seal` must be copied and adapted for each newly added tool.
-It is important to ensure that the `--instance-type` is the same for all benchmarked tools.
+For ensuring that the VM is shut down in case of an error, we execute the command `echo "sudo halt" | at now + ${{ env.instance-termination-timeout }} minutes` that automatically shuts down the VM after the amount of minutes specified in the `instance-termination-timeout` workflow variable. Due to the defined termination behavior of the VM, the VM is terminated in case of a shutdown instead of stopped only.
+
+### Job: generate-plots
+
+This job waits until all benchmarks were executed and then copies all plotting files (*.py) from the repository folder (scripts/plotting/) to the plot/ folder in the respective S3 benchmark folder (e.g., 20200804_160933/plot) of the current run.
+
+As AWS SSM just sends commands to the VM, i.e., the workflow does not know if the benchmark finished, there is a (blocking) waiting mechanism implemented. This mechanism checks the VM's state each minute using the AWS CLI and aborts if the value defined by the workflow variable `instance-termination-timeout` (e.g., 30 minutes) is reached. In that case, the workflow continues with the job's execution.
+
+Then, the workflow installs Python and the dependencies by taking the [requirements.txt](https://github.com/MarbleHE/SoK/blob/master/scripts/plotting/requirements.txt). Finally, the [`plot_all.py`](https://github.com/MarbleHE/SoK/blob/master/scripts/plotting/plot_all.py) is executed that generates and uploads the plots to S3.
 
 ## AWS 
 
@@ -66,7 +84,7 @@ As such, the AWS user `sok-repository-github-action` requires the following perm
     - AmazonEC2FullAccess (AWS managed policy)   – for creating and running EC2 VMs
     - AmazonSSMFullAccess (AWS managed policy)   - for accessing the VM via SSM
     - AddRoleToInstance (managed policy)         - for assigning the AmazonSSMFullAccess role to the EC2 VM
-    - S3-PutObject (managed policy)              - for write access to the sok-repository-eval-benchmarks S3 bucket
+    - AmazonS3FullAccess (AWS managed policy)    - for listing and write access to the sok-repository-eval-benchmarks S3 bucket
 
 For reproducibility, the policy summaries of the managed policies are given following.
 
@@ -91,22 +109,6 @@ For reproducibility, the policy summaries of the managed policies are given foll
 }
 ```
 
-#### S3-PutObject
-```
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": "s3:PutObject",
-            "Resource": "arn:aws:s3:::sok-repository-eval-benchmarks/*"
-        }
-    ]
-}
-```
-
-
 ### Amazon Machine Image (AMI)
 
 A new AMI (ID: [ami-0da952e8afc41613f](https://us-east-2.console.aws.amazon.com/ec2/v2/home?region=us-east-2)) was created based on the official [Ubuntu 20.04 LTS - Focal](https://aws.amazon.com/marketplace/pp/B087QQNGF1?ref=cns_1clkPro) by Canonical.
@@ -114,11 +116,47 @@ A new AMI (ID: [ami-0da952e8afc41613f](https://us-east-2.console.aws.amazon.com/
 Modifications made:
 - Docker installed
 
+#### Updates to be made for the next AMI release
+
+- Add default `ubuntu` user to docker group:
+  ```
+  sudo usermod -aG docker $USER
+  newgrp docker
+  ```
+  This is not an issue at the moment as AWS SSM uses the root account anyway.
+
 ### S3
 
+The S3 bucket's URL is `s3://sok-repository-eval-benchmarks`.
+The bucket contains a directory for each workflow run that is named according to the start date/time of the run-benchmarks workflow.
+This timestamp is generated by the [setup](#job:-setup) job in the workflow.
 
-// TODO: Finish explanation
-
+The following shows the content of the bucket as an example:
+```
+─── 20200805_181943
+│   └── ...
+├── 20200805_201905
+│   └── ...
+├── 20200805_203445
+│   ├── ...
+├── 20200806_001631                // benchmark started at August 6, 2020 at 00:16:31
+│   ├── ALCHEMY                    // tool folder
+│   │   └── alchemy_cardio.csv     // result for benchmark program 'cardio'
+│   ├── Cingulata
+│   │   └── cingulata_cardio.csv
+│   ├── Lobster
+│   │   ├── lobster_cardio.csv
+│   ├── SEAL
+│   │   └── seal_cardio.csv
+│   ├── ..
+│   └── plot                       // plot scripts + plots generated by workflow
+│       ├── plot_all.py
+│       ├── plot_cardio.pdf
+│       ├── plot_cardio.png
+│       ├── plot_cardio.py
+│       ├── requirements.txt
+│       └── s3_utils.py
+```
 
 # Run Benchmarks
 
@@ -197,5 +235,7 @@ This can be used to check the SSM task progress and its output is given as an ex
 # Retrieving Results
 
 The results must manually be retrieved from the S3 bucket [sok-repository-eval-benchmarks](https://s3.console.aws.amazon.com/s3/buckets/sok-repository-eval-benchmarks/?region=us-east-2&tab=overview).
+
+The subfolder `plot/` in a workflow's run folder contains plots generated during the workflow as PDF and PNG.
 
 The interactive [visualization website](https://fhe-sok.net/) is currently work in progress, see [[Visualization]]
