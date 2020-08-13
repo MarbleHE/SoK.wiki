@@ -86,3 +86,19 @@ Total params: 628,174
 However, we noticed that accuracy was at most equal, if not worse, than the simpler model. This is most likely due to quantization errors and the simpler activation function. For reference, we also trained an equivalent model both with standard ReLU and with EVA/CHET-style parameterised activation and observed that both achieved around 97% accuracy for MNIST. 
 
 Note that at these sizes, inference on the MNIST test set of 10'000 images already took around 25 minutes. Therefore, we decided to evaluate SEALion using the simple MLP architecture that it included as an example.
+
+## N-Graph HE
+
+
+## SEAL
+For seal, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
+### CKKS-based
+For simplicity and direct comparability we decided to implement the simple MLP architecture we used in SEALion. 
+Implementing the CNN-based network manually remains an open challenge.
+
+For CKKS, the major consideration was dealing with the _scale_ of the fixed-point representation used. 
+Because multiplying two *n*-bit fixed-point numbers with *s*-bit scale gives a *2n*-bit result with *2s*-bit scale, traditional fixed point systems are very limited in multiplicative depth. 
+Note that this is independent of whether the multiplication is between ciphertexts or ciphertext-plaintext.
+In FHE, the plaintext number stored in a ciphertext will quickly grow large enough to cause overflow issues that ruin the computation.
+CKKS offers an operation to drop down to a lower scale while essentially *rounding* the number to a shorter bit-length.
+This significantly increases the multiplicative depth that can be realized.
