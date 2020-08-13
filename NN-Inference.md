@@ -54,6 +54,7 @@ conv [1x1x256x10, 'SAME'] + bias + ReLU
 average pool
 softmax
 ```
+While this achieves around 87% accuracy for the original model, the modified network did not learn at all (around 10% accuracy, i.e. random guess).
 
 ## SEALion
 SEALion curently only supports fully connected (or "dense") layers.
