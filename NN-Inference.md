@@ -92,7 +92,7 @@ nGraph-HE includes several networks for MNIST in its examples.
 
 
 ## SEAL
-For seal, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
+For SEAL, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
 ### CKKS-based
 For simplicity and direct comparability we decided to implement the simple MLP architecture we used in SEALion. 
 Implementing the CNN-based network manually remains an open challenge.
