@@ -111,7 +111,7 @@ For reproducibility, the policy summaries of the managed policies are given foll
 
 ### Amazon Machine Image (AMI)
 
-A new AMI (ID: [ami-0da952e8afc41613f](https://us-east-2.console.aws.amazon.com/ec2/v2/home?region=us-east-2)) was created based on the official [Ubuntu 20.04 LTS - Focal](https://aws.amazon.com/marketplace/pp/B087QQNGF1?ref=cns_1clkPro) by Canonical.
+A new AMI (ID: ami-0545c20ee4d4e0ea3) was created based on the official [Ubuntu 20.04 LTS - Focal](https://aws.amazon.com/marketplace/pp/B087QQNGF1?ref=cns_1clkPro) by Canonical.
 
 Modifications made:
 - Docker installed
