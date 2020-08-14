@@ -61,6 +61,8 @@ The implementation in Cingulata uses an illegal transformation of the initial ru
 Original rule:
 +1 if weight > height-90
 
+--— is not equal to ----
+
 Cingulata's Cardio implementation:
 +1 if height+10 < weight
 ```
@@ -87,6 +89,9 @@ The cardiac risk factor assessment algorithm is implemented based on the Cingula
 The only deviation from that is that involved constants (e.g., `50` in `man && age > 50`) are also encrypted, i.e., represented as vector consisting of `seal::Ciphertext`s.
 This is made to facilitate the implementation as otherwise some changes in the manually implemented arithmetic circuits would be required, e.g., we need to use special SEAL operations that accept a `seal::Plaintext` as argument.
 
+// TODO use Ciphertext-Plaintext operations whenever possible
+
+
 ## SEAL-BFV-SIMD
 
 Binary emulation with batching cannot easily be realized in SEAL-BFV due to the limitations in the choice of the plaintext modulus.
@@ -94,17 +99,19 @@ The [SEAL Manual v2.3.1](https://www.microsoft.com/en-us/research/uploads/prod/2
 
 > Batching only works when the plaintext modulus t is chosen to be a prime number and congruent to 1 (mod 2n), which we assume to be the case 2. (Footnote: Note that this means t > 2n, which can in some cases turn out to be an annoying limitation.)
 
+Because of this limitation, the result of `a XOR b` which is computed as `a + b` is no guaranteed to be a valid binary number (i.e., 0 or 1) in case that the plaintext modulus t is greater than 2.
+However, as described in a SO [post](https://stackoverflow.com/a/46674398/3017719), we can compute `a XOR b` as `(a-b)^2` where a, b are binary digits to bypass this limitation and get the correct result.
+
+The batched BFV-variant of the cardio program was derived from the batched CKKS variant by removing all modulus switching operations, rescaling operations, and by adapting the parameters accordingly.
+
 ## SEAL-CKKS-SIMD
 
 For implementing the cardio program in SEAL based on the CKKS scheme, we use a non-binary plaintext space.
-Important to note is that CKKS is an approximate numbers scheme, i.e., numbers are not always exact.
-For example, a 1.0 could be in SEAL represented as 1.12134.
-
 The AND operation can easily be emulated in arithmetic by using multiplication:
 
 ```
-IN_1  IN_2  AND
----------------
+IN_1  IN_2  AND(IN_1, IN_2)
+----------------------------
 0     0     0
 0     1     1
 1     0     1
@@ -114,8 +121,8 @@ IN_1  IN_2  AND
 In a binary plaintext space, we would typically use addition to represent the XOR operation:
 
 ```
-IN_1  IN_2  XOR
----------------
+IN_1  IN_2  XOR(IN_1, IN_2)
+----------------------------
 0     0     0
 0     1     1
 1     0     1
@@ -123,24 +130,91 @@ IN_1  IN_2  XOR
 ```
 
 However, if we have a non-binary plaintext space then 1+1 would simply be 2 instead of 0.
-Because of that, we cannot use addition to emulate XOR but need to use an arithmetic approximation of XOR:
+Because of that, we cannot use addition to emulate XOR but need to use an approximation of XOR for binary inputs:
 
 ```
-XOR(a, b)  ==  a + b - ab(1 + a + b - ab),   for a,b ∈ [0,1]
+XOR(a, b)  ==  (a-b)^2,   for a,b ∈ [0,1]
 ```
 (See [Mathematical (Arithmetic) representation of XOR](https://stackoverflow.com/a/46674398/3017719) for its derivation.)
 
-For implementing cardio using batching in SEAL-CKKS, we reformulate the conditions to have a unified structure:
+The input given to the program is:
+
+```
+idx  name
+----------
+00   man 
+01   antecedent 
+02   smoking 
+03   diabetic 
+04   pressure 
+05   man 
+06   !man
+07   age 
+08   1 
+09   1 
+10   1 
+11   1 
+12   drinking 
+13   drinking 
+14   hdl 
+15   height 
+16   phy_act 
+17   weight+90
+```
+
+Each value of the input is encoded into a 8-bit binary representation wherein each ciphertext slot represents one bit.
+The inputs `1` (index 08-11) are only given to simplify the data alignment for batching.
+Also, we pass for simplicity `man` multiple times, the negation (`!man`), and also `weight+90`.
+The negation of `man` could also easily be computed at server side.
+As the computation of `weight+90` would require additionally an (8-bit) adder circuit, the client does this computation.
+To not expose any information about our risk assessment algorithm, we could in a real scenario require the client to send the numeric inputs with different offsets, e.g., `weight`, `weight+10`, `weight+20`, ..., `weight+90`, etc., or just implement a adder circuit and do the maths by ourselves.
+
+The server converts the single input ciphertext into 17 different ciphertexts, a ciphertext for the boolean flags, one ciphertext for each bit of the lower-equation's left-hand side, and one for each bit of the lower-equation's right-hand side.
+
+For implementing cardio using batching in SEAL-CKKS, we then reformulate the initial conditions:
 
 ```
 +1  if man                                  && 50 < age
-+1  if cardiology disease in family history && 0 < 1
++1  if antecedent                           && 0 < 1
 +1  if smoking                              && 0 < 1
 +1  if diabetic                             && 0 < 1
 +1  if high blood pressure                  && 0 < 1 
++1  if man                                  && 3 < alc_consumption
++1  if (!man)                               && 2 < alc_consumption
 +1  if TRUE                                 && HDL < 40 
 +1  if TRUE                                 && height < weight+90
 +1  if TRUE                                 && phy_act < 30
-+1  if man                                  && 3 < alc_consumption
-+1  if (!man)                               && 2 < alc_consumption
 ```
+
+into a structure that allows to easily execute the batched operations.
+Values enclosed in brackets [...] are those passed as input to the program.
+Other values are merged into the ciphertexts at the server side.
+
+```
++1  if [man                      &&   50        < [age]
++1  if [antecedent               &&   0         < [1]
++1  if [smoking                  &&   0         < [1]
++1  if [diabetic                 &&   0         < [1]
++1  if [high blood pressure      &&   0         < [1] 
++1  if [man]                     &&   3         < [alc_consumption]
++1  if [!man]                    &&   2         < [alc_consumption]
++1  if [1]                       &&   [HDL]     < 40 
++1  if [1]                       &&   [height]  < weight+90
++1  if [1]                       &&   [phy_act] < 30
+```
+
+Challenges in the implementation of Cardio were primarily related to the peculiarities of CKKS.
+For example, in addition to the already existing relinearizations that were added for BFV, it was required to take care of a ciphertext's scale and its current moduli level.
+For simplicity, we always rescale all ciphertexts to the initial scale (40 bits), after each operation that modifies the scale.
+This was very helpful also for methods that are called with different ciphertexts because by ensuring a scale of 40, we could apply operations on the inputs without checking the compatibility of their scale first.
+
+Important to note is that CKKS is an approximate numbers scheme, i.e., numbers are not always exact.
+For example, a 1.0 could be represented in SEAL as 1.12134.
+Because of that, the impreciseness adds up and can lead to a wrong result if the parameters are not chosen properly.
+For example, the coefficient moduli used for the ciphertext had to be increased from initially 30 bits to 40 bits to achieve a correct result.
+
+Optimizations that our batched CKKS implementation includes:
+- Generate exactly those Galois keys that are required for the used rotations to reduce the time needed for key generation.
+- Minimize the minimum number of moduli levels (i.e., ciphertext size) based on the computation.
+- Align the data to equidistant positions in the ciphertext based on how data is arranged in the input, e.g., place data of interest at ciphertext slots 8, 16, 24, etc. It does not make any difference if data is in sequential order (e.g., in slots 1, 2, 3) but aligning data to a sequential order requires more expensive rotations. 
+- Use Ciphertext-Plaintext operations instead of Ciphertext-Ciphertext operations whenever possible as these are cheaper and do not increase the scale of the result, which saves an expensive rescale operation.
