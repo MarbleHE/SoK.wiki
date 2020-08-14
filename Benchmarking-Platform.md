@@ -116,16 +116,6 @@ A new AMI (ID: [ami-0da952e8afc41613f](https://us-east-2.console.aws.amazon.com/
 Modifications made:
 - Docker installed
 
-#### Updates to be made for the next AMI release
-
-- Add default `ubuntu` user to docker group.
-This is not an issue at the moment as AWS SSM uses the root account anyway.
-  ```
-  sudo usermod -aG docker $USER
-  newgrp docker
-  ```
-- Configure [EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html) to enable SSH access to EC2 VMs.
-
 ### S3
 
 The S3 bucket's URL is `s3://sok-repository-eval-benchmarks`.
@@ -158,6 +148,19 @@ The following shows the content of the bucket as an example:
 │       ├── requirements.txt
 │       └── s3_utils.py
 ```
+
+### Connecting to Instances
+
+The benchmarking EC2 instances can either be accessed via SSM using the EC2 dashboard and by choosing **Connect** -> **Session Manager** or by using EC2 Instance Connect that automatically generates a new SSH key, transfers it to the VM with a 60 seconds validity, and connects to it. 
+
+#### EC2 Instance Connect
+
+A connection to a VM via EC2 Instance connect can be established either by using the EC2 dashboard and choosing **Connect** -> **EC2 Instance Connect (browser-based SSH connection)** or by using the EC2 Instance Connect CLI tool.
+
+Install the EC2 Instance Connect CLI tool on your local machine: `pip3 install ec2instanceconnectcli`. If the command `mssh` works, the installation was successful.
+Thereafter, simply run `mssh ubuntu@instance-id` where `ubuntu` is the username of the VM.
+
+**NOTE:** The IAM user must have the required permission to send a public SSH key to the VM (and also the ec2:DescribeInstances permission as this is used by the EC2 Instance Connect tool). See the official docs, [Step 4](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-set-up.html) for details. The required policy is already added to the Administrators group such that there's no additional change required if a user is in this group.
 
 # Run Benchmarks
 
