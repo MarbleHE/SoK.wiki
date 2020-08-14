@@ -118,12 +118,13 @@ Modifications made:
 
 #### Updates to be made for the next AMI release
 
-- Add default `ubuntu` user to docker group:
+- Add default `ubuntu` user to docker group.
+This is not an issue at the moment as AWS SSM uses the root account anyway.
   ```
   sudo usermod -aG docker $USER
   newgrp docker
   ```
-  This is not an issue at the moment as AWS SSM uses the root account anyway.
+- Configure [EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html) to enable SSH access to EC2 VMs.
 
 ### S3
 
