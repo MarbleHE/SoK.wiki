@@ -91,8 +91,8 @@ Note that at these sizes, inference on the MNIST test set of 10'000 images alrea
 nGraph-HE includes several networks for MNIST in its examples.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
 
-## HE_SEAL backend
-### Plaintext
+### HE_SEAL backend
+####Plaintext
 To test a network using the HE_SEAL backend using unencrypted data (for debugging only), call
 ```bash
 python test.py --batch_size=100 \
