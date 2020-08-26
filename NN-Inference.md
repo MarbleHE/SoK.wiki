@@ -89,7 +89,7 @@ Note that at these sizes, inference on the MNIST test set of 10'000 images alrea
 
 ## nGraph-HE
 nGraph-HE includes several networks for MNIST in its examples.
-
+nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
 
 ## SEAL
 For SEAL, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
