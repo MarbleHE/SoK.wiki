@@ -22,5 +22,7 @@ SEALion includes `estimator.py` to automatically select suitable parameters from
 SEALion first tries to estimate the necessary plaintext modulus, however this is apparently generally overly cautious and therefore divided by 16 before proceeding. This estimate is then used to narrow down the candidates to be tested. 
 Then, starting with the smallest remaining candidate, it evaluates the network on a single batch of the network, enforcing stricter noise budgets (as measured by `SEAL::Decryptor::invariant_noise_budget` than during normal computatios.
 This is meant to account for variations in the input data, by allowing some "extra breathing room" for larger values.
+During training, the parameters appear to be re-calculated each epoch,  which seems slightly inefficient.
+
 Since machine learning in practice only provides meaningful results on input that are relatively close to the training data, this approach is well suited for neural network inference.
 However, it would be incorrect for e.g. financial or statistical calculations.
