@@ -73,7 +73,35 @@ This change is also considered in the implementation of cardio in all other tool
 
 Cingulata encodes the inputs as 7*8 bit = 56 bits. The 1-bit flags (`sex`, `antecedents`, `smoker`, `diabetes`, and `high_blood_pressure`) are encoded in a single 8-bit ciphertext.
 
-## SEAL-BFV
+At the end of the test run, a file `fhe_parameters.txt` is created containing the FHE parameters that looks as follow:
+
+```
+== FHE parameters ====
+n: 16384
+q: {40,50,56,60,60,60} (326 bit)
+T: 2
+```
+
+The parameters are extracted from the file `fhe_params.xml`, created by CinguParam, and is also included in our SoK repository.
+The `fhe_parameters.txt` file is uploaded to the respective folder in the S3 bucket for documentation purposes.
+
+## SEAL
+
+The parameters used by each of the configurations explained following (SEAL-BFV, SEAL-BFV-SIMD, SEAL-CKKS-SIMD) are written at the end of the test run to a file named `fhe_parameters.txt` that looks as follow:
+
+```
+/
+| Encryption parameters :
+|   scheme: BFV
+|   poly_modulus_degree: 16384
+|   coeff_modulus size: 338 (30 + 40 + 44 + 50 + 54 + 60 + 60) bits
+|   plain_modulus: 2
+\
+```
+
+This file is uploaded to the respective folder in the S3 bucket for documentation purposes.
+
+### SEAL-BFV
 
 SEAL does not provide a native support for binary data and computation. 
 Binary support was emulated by choosing the plaintext poly modulus degree 2 and implementing binary circuits for the following arithmetic functions manually:
@@ -89,10 +117,7 @@ The cardiac risk factor assessment algorithm is implemented based on the Cingula
 The only deviation from that is that involved constants (e.g., `50` in `man && age > 50`) are also encrypted, i.e., represented as vector consisting of `seal::Ciphertext`s.
 This is made to facilitate the implementation as otherwise some changes in the manually implemented arithmetic circuits would be required, e.g., we need to use special SEAL operations that accept a `seal::Plaintext` as argument.
 
-// TODO use Ciphertext-Plaintext operations whenever possible
-
-
-## SEAL-BFV-SIMD
+### SEAL-BFV-SIMD
 
 Binary emulation with batching cannot easily be realized in SEAL-BFV due to the limitations in the choice of the plaintext modulus.
 The [SEAL Manual v2.3.1](https://www.microsoft.com/en-us/research/uploads/prod/2017/11/sealmanual-2-3-1.pdf) states:
@@ -104,7 +129,7 @@ However, as described in a SO [post](https://stackoverflow.com/a/46674398/301771
 
 The batched BFV-variant of the cardio program was derived from the batched CKKS variant by removing all modulus switching operations, rescaling operations, and by adapting the parameters accordingly.
 
-## SEAL-CKKS-SIMD
+### SEAL-CKKS-SIMD
 
 For implementing the cardio program in SEAL based on the CKKS scheme, we use a non-binary plaintext space.
 The AND operation can easily be emulated in arithmetic by using multiplication:
