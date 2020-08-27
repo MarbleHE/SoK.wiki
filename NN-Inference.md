@@ -57,7 +57,7 @@ softmax
 While this achieves around 87% accuracy for the original model, the modified network did not learn at all (around 10% accuracy, i.e. random guess).
 
 ## SEALion
-SEALion curently only supports fully connected (or "dense") layers.
+[[SEALion]] curently only supports fully connected (or "dense") layers.
 In addition, SEALion hardcodes its activation function to f(x) = x^2. 
 Therefore the model has to be significantly simplified to work in SEALion. 
 MNIST is already one of the examples for SEALion, and a simple MLP is used:
@@ -88,7 +88,8 @@ However, we noticed that accuracy was at most equal, if not worse, than the simp
 Note that at these sizes, inference on the MNIST test set of 10'000 images already took around 25 minutes. Therefore, we decided to evaluate SEALion using the simple MLP architecture that it included as an example.
 
 ### Parameters 
-<ParamsCandidate degree=4096 primes=[18210817] cost=4096>
+<ParamsCandidate degree=4096 primes=[18210817] cost=4096> <- beginning of training
+<ParamsCandidate degree=4096 primes=[27353089] cost=4096> <- final params
 ## nGraph-HE
 nGraph-HE includes several networks for MNIST in its examples.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
