@@ -87,14 +87,6 @@ However, we noticed that accuracy was at most equal, if not worse, than the simp
 
 Note that at these sizes, inference on the MNIST test set of 10'000 images already took around 25 minutes. Therefore, we decided to evaluate SEALion using the simple MLP architecture that it included as an example.
 
-### Parameter Selection
-SEALion includes `estimator.py` to automatically select suitable parameters from a list of pre-defined candidate parameters.
-SEALion first tries to estimate the necessary plaintext modulus, however this is apparently generally overly cautious and therefore divided by 16 before proceeding. This estimate is then used to narrow down the candidates to be tested. 
-Then, starting with the smallest remaining candidate, it evaluates the network on a single batch of the network, enforcing stricter noise budgets (as measured by `SEAL::Decryptor::invariant_noise_budget` than during normal computatios.
-This is meant to account for variations in the input data, by allowing some "extra breathing room" for larger values.
-Since machine learning in practice only provides meaningful results on input that are relatively close to the training data, this approach is well suited for neural network inference.
-However, it would be incorrect for e.g. financial or statistical calculations.
-
 ## nGraph-HE
 nGraph-HE includes several networks for MNIST in its examples.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
