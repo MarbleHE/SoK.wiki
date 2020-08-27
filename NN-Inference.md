@@ -120,7 +120,6 @@ However, SEAL emits warnings that it does not achieve the required security leve
     "complex_packing": false,
     "scale": 16777216
 }
-
 ```
 
 ## SEAL
