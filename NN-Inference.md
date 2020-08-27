@@ -90,10 +90,38 @@ Note that at these sizes, inference on the MNIST test set of 10'000 images alrea
 ### Parameters 
 `ParamsCandidate degree=4096 primes=[18210817] cost=4096` after the first batch  
 `ParamsCandidate degree=4096 primes=[27353089] cost=4096` after training completes
+
+
 ## nGraph-HE
 nGraph-HE includes several networks for MNIST in its examples.
+However, we additionally implemented a simple MLP following the same architecture as the one presented in SEALion, for an apples-to-apples comparison.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
 It appears like the batch size is how many samples are packed into a single ciphertext, as setting it to a number larger than the number of slots causes a packing error and setting it to just shy of the available ciphertext vector slots works fine.
+I.e. other than the optimization proposed in EVA/CHET, nGraph-HE seems to use batching - at least in the settings we were able to explore - only to improve latency, not to improve throughput.
+
+### Parameters
+We used `he-transformer/configs/he_seal_ckks_config_N13_L8.json` which identifies itself as 128-bit security. 
+However, SEAL emits warnings that it does not achieve the required security level. 
+```
+{
+    "scheme_name": "HE_SEAL",
+    "poly_modulus_degree": 8192,
+    "security_level": 128,
+    "coeff_modulus": [
+        30,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        30
+    ],
+    "complex_packing": false,
+    "scale": 16777216
+}
+
+```
 
 ## SEAL
 For SEAL, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
