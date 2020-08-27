@@ -93,42 +93,6 @@ Note that at these sizes, inference on the MNIST test set of 10'000 images alrea
 ## nGraph-HE
 nGraph-HE includes several networks for MNIST in its examples.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
-
-### HE_SEAL backend
-####Plaintext
-To test a network using the HE_SEAL backend using unencrypted data (for debugging only), call
-```bash
-python test.py --batch_size=100 \
-               --backend=HE_SEAL \
-               --model_file=models/cryptonets.pb \
-               --encrypt_server_data=false
-```
-
-#### Encrypted
-To test a network using the HE_SEAL backend using encrypted data, call
-```bash
-python test.py --batch_size=100 \
-               --backend=HE_SEAL \
-               --model_file=models/cryptonets.pb \
-               --encrypt_server_data=true \
-               --encryption_parameters=$HE_TRANSFORMER/configs/he_seal_ckks_config_N13_L8.json
-```
-This setting stores the secret key and public key on the same object, and should only be used for debugging, and estimating the runtime and memory overhead.
-
-### Client-server model
-To test the client-server model, in one terminal call
-```bash
-python test.py --backend=HE_SEAL \
-               --model_file=models/cryptonets.pb \
-               --enable_client=true \
-               --encryption_parameters=$HE_TRANSFORMER/configs/he_seal_ckks_config_N13_L8.json
-```
-
-In another terminal (with the python environment active), call
-```bash
-python pyclient_mnist.py --batch_size=1024 \
-                         --encrypt_data_str=encrypt
-```
 It appears like the batch size is how many samples are packed into a single ciphertext, as setting it to a number larger than the number of slots causes a packing error and setting it to just shy of the available ciphertext vector slots works fine.
 
 ## SEAL
