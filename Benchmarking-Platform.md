@@ -41,6 +41,8 @@ Workflow file: [benchmark.yml](https://github.com/MarbleHE/SoK/blob/master/.gith
 
 The workflow defines several variables (see `env:` section) that are available to all jobs and their steps.
 For example, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` that once defined are automatically used by the AWS CLI as credentials.
+Also, there is `NUM_RUNS` environment variable that defines the number of test runs to be executed for each application.
+This variable is passed into the Docker containers wherein the benchmarking is performed and is used by the benchmarking application.
 
 The workflow consists of three jobs: setup, run-benchmarks, and generate-plots that are described following.
 
