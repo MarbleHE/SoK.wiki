@@ -70,8 +70,7 @@ Summarized, our benchmark considers following configurations:
 | cardio-multistart                | The Multi-Start-optimized circuit with the original Cingulata parameters.                                                      | 1             |
 | cardio-multistart-optimal-params | The Multi-Start-optimized circuit with custom parameters determined by CinguParam.                                             | 1             |
 
-
-### Original Cingulata Circuit
+### Cingulata
 
 The implementation in Cingulata uses an illegal transformation of the initial rule that is described in the paper ([*Practical privacy-preserving medical diagnosis using homomorphic encryption*](https://doi.org/10.1109/CLOUD.2016.0084)):
 
@@ -102,6 +101,62 @@ T: 2
 
 The parameters are extracted from the file `fhe_params.xml`, created by CinguParam, and is also included in our SoK repository.
 The `fhe_parameters.txt` file is uploaded to the respective folder in the S3 bucket for documentation purposes.
+
+### Lobster Baseline
+
+For comparison, we executed the original Lobster circuit and the Multi-Start circuit using the Lobster code base. 
+
+The following results show the Lobster benchmarks executed on the same AWS machine as our benchmarks use (m5n.large):
+
+```
+root@dfcf63f5b942:~/Lobster# ./gen_table_rewriting.sh
+
+Optimization logs will be saved in paper_result directory
+
+  Name      Old Depth            Carpov.el.al                       Lobster
+                           New Depth      Opt Time(s)      New Depth      Opt Time(s)
+cardio.eqn         10              9              20s              8              32s
+dsort.eqn           9              8           1m 25s              8           2m 18s
+hd01.eqn            6              6               2s              6              22s
+hd02.eqn            6              6               3s              6              33s
+hd03.eqn            5              5               1s              5               5s
+hd04.eqn           10              9               3s              8              16s
+hd05.eqn            7              7               9s              7           3m  5s
+hd06.eqn            7              7               9s              7           4m 35s
+hd07.eqn            5              5               0s              3               4s
+hd08.eqn            6              5               1s              5               3s
+hd09.eqn           14             12               6s             12           2m 23s
+hd10.eqn            6              5               1s              5               5s
+hd11.eqn           18             17               9s             15           1m 12s
+hd12.eqn           16             15               9s             15              42s
+bar.eqn            12             12              57s       ... aborted because would take too long!
+```
+
+For the circuit evaluation, we obtained the following results:
+
+```
+root@dfcf63f5b942:~/Lobster# ./gen_table_eval_time.sh
+
+Evaluation result will be saved in paper_result directory
+
+ Name                             Eval.Time
+                   Original     Baseline-opted   Lobster-opted
+cardio.eqn          14m 54s            10m 42s          7m 12s
+dsort.eqn           11m 26s             8m 51s          8m 54s
+hd01.eqn                  -                  -               -
+hd02.eqn                  -                  -               -
+hd03.eqn                  -                  -               -
+hd04.eqn             8m 28s             5m 25s          3m 24s
+hd05.eqn                  -                  -               -
+hd06.eqn                  -                  -               -
+hd07.eqn             1m  1s                  -             24s
+hd08.eqn             2m 24s             1m  3s          1m  2s
+hd09.eqn            13m 33s             9m 58s          9m 30s
+hd10.eqn             3m  3s             1m 30s          1m 28s
+... aborted manually.
+```
+
+Notably, the execution time of the Cardio circuit is much higher than using Cingulata. Although Lobster uses an outdated version of HElib from 2017 (derived from license in header files), we do not expect such a large difference in the circuit's evaluation time. However, as the circuits in Lobster are specified on a very low-level and thus not easily comparable with the Cingulata circuit, we cannot verify whether this circuit is correct or if there are any other issues.
 
 ## SEAL
 
