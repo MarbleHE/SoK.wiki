@@ -120,7 +120,9 @@ Using both standard squaring and the learned ax^2+bx activation, achieves around
 ```
 
 ###  Cryptonets
-See the corresponding paper for architecture. We use the "squashed" version from nGraph-HE, 
+See the corresponding paper for architecture. The squared version achieves around 98% accuracy, which is much closer to what one would expect on MNIST.
+
+We use the "squashed" version from nGraph-HE
 ```
 _________________________________________________________________
 Layer (type)                 Output Shape              Param #   
@@ -149,7 +151,6 @@ Total params: 252,540
 Trainable params: 252,540
 Non-trainable params: 0
 ```
-
 
 using N13_l8 configs
 
