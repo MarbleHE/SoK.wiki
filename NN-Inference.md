@@ -171,8 +171,9 @@ Therefore, the most important performance aspect is to implement fast matrix-vec
 
 We started our Implementation by recycling a lot of the matrix-vector multiplication logic from a [PrivateAI Bootcamp Project](https://github.com/privateai-group1/SEAL). 
 However, the implementation supports only square matrices.
-Generalization of the technique work well for multiplying vectors of length _n_ with matrices of size _n_ x _m_ where _m = nk_ for some integer _k_.
+We therefore used the HYBRID method as proposed in Gazelle.
+However, the technique works best for multiplying vectors of length _n_ with matrices of size _n_ x _m_ where _m = n*2^k_, i.e. _m_ divides _n_ and the result is a power-of-two.
 However, MNIST images are 28x28px, i.e. 784x1 after flattening. This does not divide nicely into either the 30 units of the first layer nor the final 10 classes required. 
-Therefore we simply zero-pad the images to 30x30px and train an otherwise unchanged network on these slightly larger images.
-Then, the first layer has weight matrix of size 900 x 30 while the final layer's matrix remains 30 x 10.
-We use the HYBRID method as proposed in Gazelle.
+Therefore we simply zero-pad the images to 32x32px and bump up the number of units in the first layer to 32 and the second to 16.
+While this introduces some dummy classes, the client can simply ignore these after decrypting.
+
