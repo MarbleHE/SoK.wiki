@@ -96,12 +96,33 @@ Note that at these sizes, inference on the MNIST test set of 10'000 images alrea
 nGraph-HE includes several networks for MNIST in its examples.
 However, we additionally implemented a simple MLP following the same architecture as the one presented in SEALion, for an apples-to-apples comparison.
 nGraph seems to have issues with the Keras API functions Flatten() or Reshape(), and the examples recommend using tf.reshape() instead, which is a minor inconvenience.
-It appears like the batch size is how many samples are packed into a single ciphertext, as setting it to a number larger than the number of slots causes a packing error and setting it to just shy of the available ciphertext vector slots works fine.
-I.e. other than the optimization proposed in EVA/CHET, nGraph-HE seems to use batching - at least in the settings we were able to explore - only to improve latency, not to improve throughput.
 
-### Parameters
-We used `he-transformer/configs/he_seal_ckks_config_N13_L8.json` which identifies itself as 128-bit security. 
-However, SEAL emits warnings that it does not achieve the required security level. 
+### MLP
+Architecture as described above. 
+Using both standard squaring and the learned ax^2+bx activation, achieves around 95-96% accuracy and can be run using the N13_L7 config:
+```
+{
+    "scheme_name": "HE_SEAL",
+    "poly_modulus_degree": 8192,
+    "security_level": 128,
+    "coeff_modulus": [
+        30,
+        24,
+        24,
+        24,
+        24,
+        24,
+        30
+    ],
+    "complex_packing": false,
+    "scale": 16777216
+}
+```
+
+###  Cryptonets
+See the corresponding paper for architecture.
+
+We used `he-transformer/configs/he_seal_ckks_config_N13_L8.json`
 ```
 {
     "scheme_name": "HE_SEAL",
@@ -121,6 +142,14 @@ However, SEAL emits warnings that it does not achieve the required security leve
     "scale": 16777216
 }
 ```
+
+### General Remarks
+It appears like the batch size is how many samples are packed into a single ciphertext, as setting it to a number larger than the number of slots causes a packing error and setting it to just shy of the available ciphertext vector slots works fine.
+I.e. other than the optimization proposed in EVA/CHET, nGraph-HE seems to use batching - at least in the settings we were able to explore - only to improve latency, not to improve throughput.
+
+nGraph-HE will print out warnings about the encryption not enforcing security parmaters, but in fact all experiments do in fact have the claimed 128-bit security.
+
+
 
 ## SEAL
 For SEAL, we skipped non-SIMD implementations since they were unlikely to have feasible performance for benchmarking.
