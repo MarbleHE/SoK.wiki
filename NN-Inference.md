@@ -120,7 +120,38 @@ Using both standard squaring and the learned ax^2+bx activation, achieves around
 ```
 
 ###  Cryptonets
-See the corresponding paper for architecture.
+See the corresponding paper for architecture. We use the "squashed" version from nGraph-HE, 
+```
+_________________________________________________________________
+Layer (type)                 Output Shape              Param #   
+=================================================================
+input (InputLayer)           [(None, 28, 28, 1)]       0         
+_________________________________________________________________
+conv2d_1 (Conv2D)            (None, 14, 14, 5)         130       
+_________________________________________________________________
+activation (Activation)      (None, 14, 14, 5)         0         
+_________________________________________________________________
+average_pooling2d (AveragePo (None, 14, 14, 5)         0         
+_________________________________________________________________
+conv2d_2 (Conv2D)            (None, 7, 7, 50)          6300      
+_________________________________________________________________
+average_pooling2d_1 (Average (None, 7, 7, 50)          0         
+_________________________________________________________________
+flatten (Flatten)            (None, 2450)              0         
+_________________________________________________________________
+fc_1 (Dense)                 (None, 100)               245100    
+_________________________________________________________________
+activation_1 (Activation)    (None, 100)               0         
+_________________________________________________________________
+fc_2 (Dense)                 (None, 10)                1010      
+=================================================================
+Total params: 252,540
+Trainable params: 252,540
+Non-trainable params: 0
+```
+
+
+using N13_l8 configs
 
 We used `he-transformer/configs/he_seal_ckks_config_N13_L8.json`
 ```
