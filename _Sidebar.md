@@ -8,13 +8,8 @@
   - [SEALion](SEALion)
 - Benchmark Programs
   - [NN Inference](NN-Inference)
-  - [Logistic Regression](Logistic-Regression)
-  - [Chi-Square Test](Chi-Square-Test)
-  - [Edit Distance](Edit-Distance)
-  - [Kernel](Kernel)
   - [Cardio](Cardio)
-  - [Poly. Approximation](Polynomial-Approximation)
-  - [Bit Computation](Bit-Computation)
+  - [Chi-Squared Test](Chi-Squared-Test)
 - Implementation Docs
   - [Benchmarking](Benchmarking-Platform)
   - [Visualization](Visualization)
