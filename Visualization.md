@@ -69,5 +69,3 @@ Inside, the code should define a function `plot(..)` that takes a list of labels
         labels = ['Cingulata']
         plot(labels, data)
 </details>
-
-# Visualization Website
