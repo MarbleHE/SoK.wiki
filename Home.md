@@ -10,7 +10,7 @@ The FHE compilers and optimizations considered are summarized following:
 | Cingulata (incl. CinguParam) + Multi Start [:page_facing_up:][MultiStart:Paper]                                                  | *closed source*                                             | --         |
 | Cingulata (incl. CinguParam) + Cone Rewriting [:page_facing_up:][ConeRewriting:Paper]                                            | *closed source*                                             | --         |
 | Cingulata (incl. CinguParam) + Lobster [:page_facing_up:][Lobster:Paper]                                                         | [ACM DL](https://dl.acm.org/do/10.1145/zenodo.3756609/abs/) | free       |
-| EVA [:page_facing_up:][EVA:Paper]                                                                                                | *closed source*                                             | --         |
+| EVA [:page_facing_up:][EVA:Paper]                                                                                                | [GitHub][EVA:Code]                                             | --         |
 | nGraph-HE [:page_facing_up:][nGraph-HE:Paper] [:page_facing_up:][nGraph-HE2:Paper]                                               | [GitHub][nGraph-HE:Code]                                    | Apache-2.0 |
 | Ramparts [:page_facing_up:][Ramparts:Paper]                                                                                      | *closed source*                                             | --         |
 | SEALion [:page_facing_up:][SEALion:Paper]                                                                                        | *closed source*                                             | --         |
@@ -27,6 +27,7 @@ The FHE compilers and optimizations considered are summarized following:
 [ConeRewriting:Paper]: https://eprint.iacr.org/2019/963
 [Lobster:Paper]: https://dl.acm.org/doi/pdf/10.1145/3385412.3385996
 [EVA:Paper]: https://dl.acm.org/doi/abs/10.1145/3385412.3386023
+[EVA:Code]: https://github.com/microsoft/EVA/
 [nGraph-HE:Paper]: https://dl.acm.org/doi/10.1145/3310273.3323047
 [nGraph-HE:Code]: https://github.com/IntelAI/he-transformer
 [nGraph-HE2:Paper]: https://dl.acm.org/doi/10.1145/3338469.3358944
