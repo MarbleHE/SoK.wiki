@@ -6,6 +6,7 @@
   - [nGraph-HE](nGraph-HE)
   - [Ramparts](Ramparts)
   - [SEALion](SEALion)
+  - [E3](E3)
 - Libraries 
   - [HElib](HElib)
   - [SEAL](SEAL)
