@@ -6,6 +6,14 @@
   - [nGraph-HE](nGraph-HE)
   - [Ramparts](Ramparts)
   - [SEALion](SEALion)
+- Libraries 
+  - [HElib]
+  - [SEAL]
+  - [Palisade]
+  - [TFHE]
+  - [cuFHE]
+  - [nuFHE]
+  - [Concrete]
 - Benchmark Programs
   - [NN Inference](NN-Inference)
   - [Cardio](Cardio)
