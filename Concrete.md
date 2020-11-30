@@ -1,7 +1,9 @@
 [Concrete](https://github.com/zama-ai/concrete) is an FHE library written in Rust. It is being developed by [Zama](https://zama.ai/) and implements [their version](https://whitepaper.zama.ai/) of the CGGI/TFHE scheme. See their [documentation](https://concrete.zama.ai/) for more information on the library itself. 
 
 ## Setup
-The [documentation](https://concrete.zama.ai/) provides tutorials for linux and macOS. For Windows, you need to install [Rust](https://www.rust-lang.org/tools/install) and [vcpkg](https://github.com/microsoft/vcpkg). 
+The [documentation](https://concrete.zama.ai/) provides tutorials for linux and macOS. 
+
+For Windows, you need to install [Rust](https://www.rust-lang.org/tools/install) and [vcpkg](https://github.com/microsoft/vcpkg). 
 
 After installing vcpkg, you need to run `vcpkg integrate install` from the windows command line (in the folder where you installed vpckg).
 You will also need to install OpenSSL, since the rust openssl crate only installs a wrapper, not the libary itself.
