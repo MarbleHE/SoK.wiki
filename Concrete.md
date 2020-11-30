@@ -1,1 +1,6 @@
 [Concrete](https://github.com/zama-ai/concrete) is an FHE library written in Rust. It is being developed by [Zama](https://zama.ai/) and implements [their version](https://whitepaper.zama.ai/) of the CGGI/TFHE scheme. See their [documentation](https://concrete.zama.ai/) for more information on the library itself. 
+
+## Setup
+The [documentation](https://concrete.zama.ai/) provides tutorials for linux and macOS. For Windows, you need to install [Rust](https://www.rust-lang.org/tools/install) and [vcpkg](https://github.com/microsoft/vcpkg). 
+
+If you want to use IntelliJ, you need to install the [rust plugin](https://plugins.jetbrains.com/plugin/8182-rust) and run `rustup component add rust-src` from the windows command line to add the rust sources that the plugin requires.
