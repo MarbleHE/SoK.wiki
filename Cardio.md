@@ -174,7 +174,7 @@ The parameters used by each of the configurations explained following (SEAL-BFV,
 
 This file is uploaded to the respective folder in the S3 bucket for documentation purposes.
 
-### SEAL-BFV
+### SEAL-BFV / SEAL-BFV-OPT
 
 SEAL does not provide a native support for binary data and computation. 
 Binary support was emulated by choosing the plaintext poly modulus degree 2 and implementing binary circuits for the following arithmetic functions manually:
@@ -189,6 +189,12 @@ This bit vector is also the input type for the manually implemented arithmetic f
 The cardiac risk factor assessment algorithm is implemented based on the Cingulata implementation.
 The only deviation from that is that involved constants (e.g., `50` in `man && age > 50`) are also encrypted, i.e., represented as vector consisting of `seal::Ciphertext`s.
 This is made to facilitate the implementation as otherwise some changes in the manually implemented arithmetic circuits would be required, e.g., we need to use special SEAL operations that accept a `seal::Plaintext` as argument.
+
+The "OPT" version simply uses different parmeters.
+
+### SEAL-BFV-Naive
+
+This version is intentionally unoptimized, using a ripple carry adder instead of the Sklansky adder, always using ctxt-ctxt operations and never using in-place operations. 
 
 ### SEAL-BFV-SIMD
 
