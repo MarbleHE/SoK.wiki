@@ -4,5 +4,7 @@
 The [documentation](https://concrete.zama.ai/) provides tutorials for linux and macOS. For Windows, you need to install [Rust](https://www.rust-lang.org/tools/install) and [vcpkg](https://github.com/microsoft/vcpkg). 
 
 After installing vcpkg, you need to run `vcpkg integrate install` from the windows command line (in the folder where you installed vpckg).
+You will also need to install OpenSSL, since the rust openssl crate only installs a wrapper, not the libary itself.
+Do do so, run `vcpkg install openssl:x64-windows` as usual.
 
 If you want to use IntelliJ, you need to install the [rust plugin](https://plugins.jetbrains.com/plugin/8182-rust) and run `rustup component add rust-src` from the windows command line to add the rust sources that the plugin requires.
