@@ -238,6 +238,12 @@ This can be used to check the SSM task progress and its output is given as an ex
 }
 ```
 
+## Inspecting a Running Docker container
+
+After connecting to an instance (see [Connecting to Instances](#connecting-to-instances)), you can run `docker ps` to determine the container's ID, followed by `docker logs <instance ID>` to see the containers stdout/stderr output. You can append the parameter `-f` to the `docker logs` to follow the output.
+
+If you would like to execute a command in the running container, use `docker exec -it <instance ID> /bin/bash` to open a new bash session in the container.
+
 # Retrieving Results
 
 The results must manually be retrieved from the S3 bucket [sok-repository-eval-benchmarks](https://s3.console.aws.amazon.com/s3/buckets/sok-repository-eval-benchmarks/?region=us-east-2&tab=overview).
