@@ -1,0 +1,1 @@
+[Palisade](https://gitlab.com/palisade/palisade-release) is an FHE library written in C++ developed primarily by [NJIT](https://web.njit.edu/~rohloff/) and [Duality Technologies](https://dualitytech.com/about-us/).  
