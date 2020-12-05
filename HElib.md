@@ -1,0 +1,1 @@
+[HElib](https://github.com/homenc/HElib) is an FHE library written by C++, developed originally by Shai Halevi and Victor Shoup.
