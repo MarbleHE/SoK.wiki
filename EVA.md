@@ -1,1 +1,1 @@
-[EVA](https://github.com/microsoft/EVA/) is an FHE compiler written in C++ (it also includes a Python wrapper) developed by [Microsoft Research Redmond](https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/).
+[EVA](https://github.com/microsoft/EVA/) is an FHE compiler written in C++ (it also includes a Python wrapper) developed by the Research in Software Engineering (RiSE) group and Cryptography and Privacy Research group at [Microsoft Research Redmond](https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/).
