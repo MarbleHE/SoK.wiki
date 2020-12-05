@@ -2,4 +2,4 @@
 
 
 # Tips & Tricks
-[Apparently](https://github.com/microsoft/EVA/#getting-started) SEAL is faster when compiled with clang.
+* Apparently SEAL is [faster when compiled with clang](https://github.com/microsoft/EVA/#getting-started).
