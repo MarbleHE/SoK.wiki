@@ -7,7 +7,7 @@ When using WSL on Windows, note that there is an [issue](https://askubuntu.com/q
 
 ## Out-of-source build
 By default, EVA (at least in its initial version which we evaluated for this SoK) does not copy the `/tests` folder to the CMake binary directory.
-By adding a `CMakeList.txt` file to the folder with 
+By adding a `CMakeList.txt` file to the folder with the content below and an `add_subdirectory(tests)` to the top-level `CMakeLists.txt`, this can be resolved.
 ```
 add_custom_target(tests ALL DEPENDS python)
 add_custom_command(TARGET tests
@@ -16,7 +16,8 @@ add_custom_command(TARGET tests
             ${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_BINARY_DIR}
 )
-``` and an `add_subdirectory(tests)` to the top-level `CMakeLists.txt`, this can be resolved.
+```
+
 
 
 Note also that *all* targets must be built for the python module installation to work (in CLion, "all targets" is not created by default but can be manually added as a configuration).
