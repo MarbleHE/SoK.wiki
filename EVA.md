@@ -18,4 +18,9 @@ add_custom_command(TARGET tests
 )
 ```
 
-Note also that *all* targets must be built for the python module installation to work (in CLion, "all targets" is not created by default but can be manually added as a configuration).
+## CLion
+* Note that *all* targets must be built for the python module installation to work (in CLion, "all targets" is not created by default but can be manually added as a configuration).
+* If compiling using WSL, CLion will call cmake via its absolute path, not from a shell in the code directory, and won't have venv0s sourced. Therefore, results will differ between CLion's cmake and executing cmake in the same folder in bash. 
+One can specify the target python environment for find_package(Python) by setting `-DPython_ROOT_DIR="/home/alexander/.pyenv/versions/3.7.2/"` in CLion's cmake options
+
+
