@@ -18,6 +18,4 @@ add_custom_command(TARGET tests
 )
 ```
 
-
-
 Note also that *all* targets must be built for the python module installation to work (in CLion, "all targets" is not created by default but can be manually added as a configuration).
