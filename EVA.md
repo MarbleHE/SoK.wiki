@@ -77,8 +77,19 @@ message Program {
 
 However, when saving a program using the Python interface `save(EvaProgram, string)`, the saved protobuf is actually of type `known_type.proto`:
 ```
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT license.
 
+syntax = "proto3";
 
+package eva.msg;
+
+import "google/protobuf/any.proto";
+
+message KnownType {
+    google.protobuf.Any contents = 1;
+    string creator = 2;
+}
 ```
 
 So, to access the actual program saved using `save(poly, 'poly.eva')` in this snippet
