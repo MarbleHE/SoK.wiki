@@ -9,4 +9,5 @@
 *  Python Bindings https://github.com/Huelse/SEAL-Python/
 *  node-seal (apparently includes a webassembly version of SEAL?) https://github.com/morfix-io/node-seal
 *  n-GraphHE https://github.com/IntelAI/he-transformer (old: https://github.com/NervanaSystems/he-transformer )
+
 See also https://github.com/jonaschn/awesome-he
