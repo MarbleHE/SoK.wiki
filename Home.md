@@ -1,6 +1,6 @@
 Welcome to the SoK wiki 👋
 This wiki accompanies our paper [SoK: Fully Homomorphic Encryption Tools & Compilers](https://) (coming soon<sup>TM</sup>) and provides additional notes and remarks on the investigated tools.
-The FHE compilers considered are summarized following:
+The FHE compilers considered in the paper are summarized below. Items in **bold** are experimentally evaluated in this repository.
 
 ## Libraries
 | Library   | Code                                                        | Docs                                                                                                           | License      |
