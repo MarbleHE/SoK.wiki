@@ -2,6 +2,8 @@ Welcome to the SoK wiki 👋
 This wiki accompanies our paper [SoK: Fully Homomorphic Encryption Tools & Compilers](https://) (coming soon<sup>TM</sup>) and provides additional notes and remarks on the investigated tools.
 The FHE compilers considered in the paper are summarized below. Items in **bold** are experimentally evaluated in this repository.
 
+# Tools
+
 ## Libraries
 | Library   | Code                                                        | Docs                                                                                                           | License      |
 |-----------|-------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|--------------|
@@ -54,6 +56,7 @@ The FHE compilers considered in the paper are summarized below. Items in **bold*
 Questions and suggestions about this work should be publicly raised in the repository's [issue tracker](https://github.com/MarbleHE/SoK/issues). 
 PRs containing extensions or corrections are welcome!
 
+# Evaluation
 ## Evaluation Programs
 
 The following table summarizes the programs that we use to evaluate the performance and compilation/optimization time of the considered tools.
