@@ -10,7 +10,7 @@ The FHE compilers and optimizations considered are summarized following:
 | Cingulata (incl. CinguParam) + Multi Start [:page_facing_up:][MultiStart:Paper]                                                  | *closed source*                                             | --         |
 | Cingulata (incl. CinguParam) + Cone Rewriting [:page_facing_up:][ConeRewriting:Paper]                                            | *closed source*                                             | --         |
 | Cingulata (incl. CinguParam) + Lobster [:page_facing_up:][Lobster:Paper]                                                         | [ACM DL](https://dl.acm.org/do/10.1145/zenodo.3756609/abs/) | free       |
-| EVA [:page_facing_up:][EVA:Paper]                                                                                                | [GitHub][EVA:Code]                                             | --         |
+| EVA [:page_facing_up:][EVA:Paper]                                                                                                | [GitHub][EVA:Code]                                             | MIT         |
 | nGraph-HE [:page_facing_up:][nGraph-HE:Paper] [:page_facing_up:][nGraph-HE2:Paper]                                               | [GitHub][nGraph-HE:Code]                                    | Apache-2.0 |
 | Ramparts [:page_facing_up:][Ramparts:Paper]                                                                                      | *closed source*                                             | --         |
 | SEALion [:page_facing_up:][SEALion:Paper]                                                                                        | *closed source*                                             | --         |
