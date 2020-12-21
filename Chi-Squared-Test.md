@@ -9,8 +9,8 @@ First, the server receives the encrypted genotype counts N<sub>0</sub>, N<sub>1<
 then it computes α, (β<sub>i</sub>)<sub>i=0,1,2</sub> as follows:  
 α = (4N<sub>0</sub> N<sub>2</sub> - N<sub>1</sub><sup>2</sup>)<sup>2</sup>  
 β<sub>1</sub> = 2(2N<sub>0</sub>+N<sub>1</sub>)<sup>2</sup>  
-β<sub>2</sub> = (2N<sub>0</sub>+N<sub>1</sub>)(2N<sub>3</sub>+N<sub>1</sub>)  
-β<sub>2</sub>= 2(2N<sub>2</sub>+N<sub>1</sub>)<sup>2</sup>  
+β<sub>2</sub> = (2N<sub>0</sub>+N<sub>1</sub>)(2N<sub>2</sub>+N<sub>1</sub>)  
+β<sub>3</sub>= 2(2N<sub>2</sub>+N<sub>1</sub>)<sup>2</sup>  
  and returns the encrypted results to the client.
 Decrypting these, the client can compute the test statistic as  
 Χ<sup>2</sup> = α/2N ( 1/β<sub>1</sub> + 1/β<sub>2</sub> +  1/β<sub>3</sub>).
