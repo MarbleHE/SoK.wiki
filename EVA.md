@@ -4,6 +4,8 @@
 It seems that, like many MPC compilers that use Python as an input language, EVA (at least via its Python interface) essentially "unrolls" Python loops because they are invisibel to it. Other than some MPC compilers, it does not seem to offer a for loop annotation or equivalent to do true runtime loops. 
 This makes sense since loops are generally inefficient in FHE.
 
+It seems like when multiplying an encrypted variable (i.e. something that will later  be a ctxt) with a list/vector, the vector is repeated to fill up to vector_size. I.e. if vec = [2] * vec_size is some encrypted input, then vec * [2, 3, 0] will result in [4, 6, 0, 4, 6, 0, 4, 6, 0, ...]
+
 # Setup
 
 ## Windows
