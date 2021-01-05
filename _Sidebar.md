@@ -19,6 +19,7 @@
   - [NN Inference](NN-Inference)
   - [Cardio](Cardio)
   - [Chi-Squared Test](Chi-Squared-Test)
+  - [Microbenchmarks](Microbenchmarks)
 - Implementation Docs
   - [Benchmarking](Benchmarking-Platform)
   - [Visualization](Visualization)
