@@ -1,6 +1,5 @@
 - [Home](https://github.com/MarbleHE/SoK/wiki)
 - Compilers & Optimizations
-  - [ALCHEMY](ALCHEMY)
   - [Cingulata](Cingulata)
   - [EVA](EVA)
   - [nGraph-HE](nGraph-HE)
