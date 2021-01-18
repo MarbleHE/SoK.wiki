@@ -1,5 +1,4 @@
-The [[automatic benchmarking system|Benchmarking Platform]] starts a set of AWS EC2 instances that carry out the various benchmark runs. The results are saved as `*.csv` files into the S3 bucket [sok-repository-eval-benchmarks](https://s3.console.aws.amazon.com/s3/buckets/sok-repository-eval-benchmarks/?region=us-east-2&tab=overview). In addition to the raw results, we also create plots and use an interactive  [visualization website](https://fhe-sok.net/).
-
+The [[automatic benchmarking system|Benchmarking Platform]] starts a set of AWS EC2 instances that carry out the various benchmark runs. The results are saved as `*.csv` files into the S3 bucket [sok-repository-eval-benchmarks](https://s3.console.aws.amazon.com/s3/buckets/sok-repository-eval-benchmarks/?region=us-east-2&tab=overview). 
 
 # Plot Generation
 
