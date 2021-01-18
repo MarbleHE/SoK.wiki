@@ -12,8 +12,6 @@
   - [SEAL](SEAL)
   - [Palisade](Palisade)
   - [TFHE](TFHE)
-  - [cuFHE](cuFHE)
-  - [nuFHE](nuFHE)
   - [Concrete](Concrete)
 - Benchmark Programs
   - [NN Inference](NN-Inference)
