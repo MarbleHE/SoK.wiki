@@ -1,5 +1,9 @@
 This repository accompanies our paper [SoK: Fully Homomorphic Encryption Tools & Compilers](https://arxiv.org/abs/2101.07078) and provides additional notes and remarks on the investigated tools.
-The FHE compilers considered in the paper are summarized below. 
+# Tools Considered
+## Libraries 
+![Table of FHE libraries](docs/tableI.png)
+## Compilers
+![Table of FHE compilers](docs/tableII.png)
 
 # Tools
 
