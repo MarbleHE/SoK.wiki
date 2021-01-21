@@ -8,8 +8,8 @@ This repository accompanies our paper [SoK: Fully Homomorphic Encryption Tools &
 # Tools
 
 ## Libraries
-| Library   | Code                                                        | Docs                                                                                                           | License      |
-|-----------|-------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|--------------|
+| Library   | Code | Docs| License |
+|-----------|------|----|-----|
 | concrete  | [GitHub](https://github.com/zama-ai/concrete)               | https://concrete.zama.ai/                                                                                      | AGPL-3.0     |
 | FHEW      | [GitHub](https://github.com/lducas/FHEW )                   | --                                                                                                             | GPL-2.0+     |
 | FV-NFLlib | [GitHub](https://github.com/CryptoExperts/FV-NFLlib)        | --                                                                                                             | GPL-3.0      |
