@@ -8,16 +8,37 @@ It seems like when multiplying an encrypted variable (i.e. something that will l
 
 # Setup
 
-##OSX
+## OSX
 
-Dependencies (requires homebrew):
+* Dependencies (requires homebrew):
 
 ```
 brew install clang
 brew install make
+brew install autoconf && brew install automake
 ```
 
-SEAL
+* Installing the Protobuf Compiler:
+
+Download the appropriate release here: https://github.com/google/protobuf/releases
+
+Unzip the folder
+
+Enter the folder and run 
+```
+./autogen.sh && ./configure && make
+```
+
+Finally, run 
+```
+make check
+sudo make install
+which protoc
+protoc --version
+```
+
+
+* SEAL:
 
 ```
 git clone -b v3.6.0 https://github.com/microsoft/SEAL.git
@@ -27,7 +48,7 @@ make -j
 sudo make install
 ```
 
-EVA
+* EVA:
 ```
 git clone https://github.com/microsoft/EVA.git
 git submodule update --init
