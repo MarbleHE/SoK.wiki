@@ -8,6 +8,33 @@ It seems like when multiplying an encrypted variable (i.e. something that will l
 
 # Setup
 
+##OSX
+
+Dependencies (requires homebrew):
+
+```
+brew install clang
+brew install make
+```
+
+SEAL
+
+```
+git clone -b v3.6.0 https://github.com/microsoft/SEAL.git
+cd SEAL
+cmake -DSEAL_THROW_ON_TRANSPARENT_CIPHERTEXT=OFF .
+make -j
+sudo make install
+```
+
+EVA
+```
+git clone https://github.com/microsoft/EVA.git
+git submodule update --init
+cmake .
+make -j
+```
+
 ## Windows
 When using WSL on Windows, note that there is an [issue](https://askubuntu.com/questions/1129782/running-python3-setup-py-bdist-wheel-on-a-mnt-c-path-results-in-a-errno) with python's `bdist_*` commands failing on mounted drives (e.g. `/mnt/c/` in WSL) that can be fixed by granting "Full control" to "Authenticated Users" in the Windows File settings for the EVA source code folder.
 
