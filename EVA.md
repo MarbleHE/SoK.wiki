@@ -53,8 +53,12 @@ sudo make install
 ```
 git clone https://github.com/microsoft/EVA.git
 git submodule update --init
-cmake .
+cmake -DPYTHON_EXECUTABLE:FILEPATH=$<YOUR_PYTHON_EXECUTABLE> .
 make -j
+```
+
+```
+
 ```
 
 ## Windows
