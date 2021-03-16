@@ -8,6 +8,7 @@ It seems like when multiplying an encrypted variable (i.e. something that will l
 
 # Setup
 
+Remmeber to set -DPython_ROOT_DIR="<path to venv dir>" if CMake picks up the wrong python installation
 ## OSX
 
 * Dependencies (requires homebrew):
