@@ -72,7 +72,7 @@ python tests/all.py
 ```
 
 * NOTE: Apple M1 Chip (ARM64 Architecture):
-If running ``` python tests/all.py ``` fails on Apple M1 chips, do the following:
+If running ``` python tests/all.py ``` fails on Apple M1 chips, it might be the case that the ```python``` executable is for the wrong architecture. This can be checked by typing ``` file $(which python)```. If your ```python``` executable is not ```arm64```, do the following:
 
  1. *XCode Command Line Tools:*
 
