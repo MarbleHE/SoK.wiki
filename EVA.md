@@ -50,17 +50,41 @@ sudo make install
 ```
 
 * EVA:
+
+I recommend creating a new python environment using conda or something similar. Numpy needs to be installed:
+
+```
+pip install numpy
+```
+
 ```
 git clone https://github.com/microsoft/EVA.git
 cd EVA
 git submodule update --init
-cmake -DPYTHON_EXECUTABLE:FILEPATH=$<YOUR_PYTHON_EXECUTABLE> .
+cmake -DPYTHON_EXECUTABLE:FILEPATH=<YOUR_PYTHON_EXECUTABLE> .
 make -j
 ```
-
+```
+python -m pip install -e python/
+```
+```
+python python/setup.py bdist_wheel --dist-dir='.'
+```
+```
+python tests/all.py
 ```
 
+*Apple M1 Chip (ARM64 Architecture):
+Ifrunning ``` python tests/all.py ``` fails on Apple M1 chips, do the following:
+
+** XCode Command Line Tools
+Install Xcode Command Line Tools by typing
 ```
+xcode-select --install
+```
+
+** miniforge
+Install miniforge for arm64 (Apple Silicon) from [miniforge github](https://github.com/conda-forge/miniforge). 
 
 ## Windows
 When using WSL on Windows, note that there is an [issue](https://askubuntu.com/questions/1129782/running-python3-setup-py-bdist-wheel-on-a-mnt-c-path-results-in-a-errno) with python's `bdist_*` commands failing on mounted drives (e.g. `/mnt/c/` in WSL) that can be fixed by granting "Full control" to "Authenticated Users" in the Windows File settings for the EVA source code folder.
