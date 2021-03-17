@@ -74,8 +74,8 @@ python python/setup.py bdist_wheel --dist-dir='.'
 python tests/all.py
 ```
 
-*Apple M1 Chip (ARM64 Architecture):
-Ifrunning ``` python tests/all.py ``` fails on Apple M1 chips, do the following:
+* NOTE: Apple M1 Chip (ARM64 Architecture):
+If running ``` python tests/all.py ``` fails on Apple M1 chips, do the following:
 
 ** XCode Command Line Tools
 Install Xcode Command Line Tools by typing
@@ -85,6 +85,22 @@ xcode-select --install
 
 ** miniforge
 Install miniforge for arm64 (Apple Silicon) from [miniforge github](https://github.com/conda-forge/miniforge). 
+Miniforge enables installing python packages natively compiled for Apple Silicon.
+
+** Create Conda Environment
+Create an empty Conda environment, then activate it and install python 3.8 as well as numpy:
+
+```
+conda create --name arm64
+conda activate arm64
+conda install -y python==3.8.6
+conda install numpy
+```
+
+** Retry EVA Installation
+
+
+
 
 ## Windows
 When using WSL on Windows, note that there is an [issue](https://askubuntu.com/questions/1129782/running-python3-setup-py-bdist-wheel-on-a-mnt-c-path-results-in-a-errno) with python's `bdist_*` commands failing on mounted drives (e.g. `/mnt/c/` in WSL) that can be fixed by granting "Full control" to "Authenticated Users" in the Windows File settings for the EVA source code folder.
