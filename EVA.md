@@ -77,13 +77,13 @@ python tests/all.py
 * NOTE: Apple M1 Chip (ARM64 Architecture):
 If running ``` python tests/all.py ``` fails on Apple M1 chips, do the following:
 
-  1. XCode Command Line Tools
+ 1. *XCode Command Line Tools:*
 Install Xcode Command Line Tools by typing
 ```
 xcode-select --install
 ```
 
-  2. miniforge
+ 2. miniforge
 Install miniforge for arm64 (Apple Silicon) from [miniforge github](https://github.com/conda-forge/miniforge). 
 Miniforge enables installing python packages natively compiled for Apple Silicon.
 
