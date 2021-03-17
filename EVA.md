@@ -99,7 +99,7 @@ conda install numpy
 
   4. *EVA:*
 
-Install EVA as described above using the appropriate environment (arm64) and specifying the appropriate PYTHON executable.
+Install EVA as described above using the appropriate ```conda``` environment (arm64) and specifying the appropriate ```python``` executable.
 
 
 
