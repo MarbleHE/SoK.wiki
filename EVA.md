@@ -51,11 +51,8 @@ sudo make install
 
 * EVA:
 
-I recommend creating a new python environment using conda or something similar. Numpy needs to be installed:
-
-```
-pip install numpy
-```
+We strongly recommend creating a new python environment using ```conda``` or something similar. 
+```Numpy``` needs to be installed:
 
 ```
 git clone https://github.com/microsoft/EVA.git
