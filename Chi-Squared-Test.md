@@ -42,3 +42,6 @@ Executing optimization command "recadd3;resyn2rs"
 ## SEAL-BFV-SIMD
 
 ## TFHE
+
+## EVA
+See https://github.com/MarbleHE/SoK/blob/master/EVA/source/chi_squared/chi_squared.py
