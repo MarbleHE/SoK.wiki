@@ -39,7 +39,7 @@ Executing optimization command "recadd3;resyn2rs"
 
 ## SEAL-BFV
 
-If you are compiling for Apple M1 Chip add the following to your ```CMAkeLists.txt``` before  ```project(eval_benchmark)```:
+If you are compiling on Apple M1 (arm64) add the following to your ```CMAkeLists.txt``` before the line ```project(eval_benchmark)```:
 ```
 SET(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Build architectures for Mac OS X" FORCE)
 ```
